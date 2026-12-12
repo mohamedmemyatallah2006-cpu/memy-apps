@@ -1,0 +1,6 @@
+{
+  "apps": [
+    { "name": "Memy Cash", "desc": "كاشير للمحلات: بيع ومخزون وحسابات", "tag": "أندرويد · APK", "type": "apk", "url": "apps/MemyCash-latest.apk", "icon": "svg:cash" },
+    { "name": "بوت المذاكرة", "desc": "مساعد مذاكرة بالعربي على مقرراتك", "tag": "من المتصفح", "type": "web", "url": "https://mohamedmemyatallah2006-cpu.github.io/study-bot/", "icon": "svg:bot" },
+  ]
+}
