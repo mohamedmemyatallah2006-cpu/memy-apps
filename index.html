@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memy Apps — كل تطبيقاتي في مكان واحد</title>
+<meta name="description" content="صفحة تحميل تطبيقات Memy Apps: Memy Cash كاشير للمحلات، بوت المذاكرة، ومحاضرتي فين؟">
+<meta name="theme-color" content="#0E6B5B">
+<meta property="og:title" content="Memy Apps — كل تطبيقاتي في مكان واحد">
+<meta property="og:description" content="حمّل تطبيقاتي على طول، من غير متجر.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FFC64F'/%3E%3Cpath d='M14 80V28l36 34 36-34v52' fill='none' stroke='%230E6B5B' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#0E6B5B;
+    --teal-light:#12806C;
+    --teal-deep:#0A4F43;
+    --teal-dark:#093F36;
+    --cream:#F7F1E7;
+    --amber:#FFC64F;
+    --amber-light:#FFD672;
+    --amber-deep:#F0A93A;
+    --ink:#0F2A24;
+    --muted:#5C6F69;
+    --card:#FFFFFF;
+    --coral:#E4572E;
+    --coral-deep:#B93A16;
+    --indigo:#2A4CA8;
+    --indigo-deep:#16296B;
+    --radius:22px;
+    --shadow:0 10px 24px rgba(14,107,91,.13);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Cairo','Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    direction:rtl;
+    line-height:1.4;
+    min-height:100dvh;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:560px;margin:0 auto}
+
+  /* ---------- الهيدر ---------- */
+  header{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(150deg,var(--teal-light) 0%,var(--teal) 55%,var(--teal-deep) 100%);
+    border-radius:0 0 34px 34px;
+    padding:clamp(22px,6vw,32px) clamp(18px,5vw,28px) clamp(26px,7vw,36px);
+    text-align:center;
+  }
+  header .pattern{position:absolute;inset:0;width:100%;height:100%;opacity:.12;pointer-events:none}
+  header .glow{
+    position:absolute;width:min(70vw,320px);height:min(70vw,320px);
+    border-radius:50%;left:-12%;top:-40%;
+    background:radial-gradient(circle,rgba(255,198,79,.75) 0%,rgba(255,198,79,0) 68%);
+    pointer-events:none;
+  }
+  .brand{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3.6vw,18px)}
+  .logo{
+    width:clamp(58px,17vw,72px);height:clamp(58px,17vw,72px);flex:0 0 auto;
+    border-radius:clamp(17px,5vw,22px);
+    background:linear-gradient(160deg,var(--amber-light),var(--amber) 55%,var(--amber-deep));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 20px rgba(0,0,0,.24), inset 0 -4px 0 rgba(0,0,0,.07);
+  }
+  .logo svg{width:62%;height:62%}
+  .brand-text{text-align:start}
+  .brand h1{font-size:clamp(28px,8.4vw,42px);font-weight:900;color:#FFF9EE;line-height:1;letter-spacing:-.5px}
+  .brand h1 span{color:var(--amber)}
+  .brand p{margin-top:6px;font-size:clamp(13px,3.8vw,16px);font-weight:600;color:#E4F1EB}
+  .headline{
+    position:relative;display:inline-block;
+    margin-top:clamp(16px,4.5vw,22px);
+    font-size:clamp(13px,3.8vw,17px);font-weight:800;color:var(--teal-deep);
+    background:var(--amber);padding:9px 18px;border-radius:999px;
+    box-shadow:0 8px 18px rgba(0,0,0,.16);
+  }
+
+  /* ---------- قائمة التطبيقات ---------- */
+  main{padding:clamp(20px,5.5vw,28px) clamp(16px,4.5vw,24px) 0}
+  .section-head{display:flex;align-items:center;gap:10px;margin-bottom:clamp(12px,3.4vw,16px)}
+  .section-head h2{font-size:clamp(22px,6.4vw,28px);font-weight:900;color:var(--teal)}
+  .chip{
+    font-size:clamp(11px,3.1vw,13px);font-weight:800;color:var(--teal);
+    background:#FFE1A3;border:2px solid var(--amber);
+    padding:3px 12px;border-radius:999px;
+  }
+
+  .card{
+    display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+    gap:clamp(10px,3vw,16px);
+    background:var(--card);border-radius:var(--radius);
+    padding:clamp(14px,4vw,20px);
+    margin-bottom:clamp(12px,3.4vw,16px);
+    box-shadow:var(--shadow);
+  }
+  .icon{
+    width:clamp(54px,15vw,72px);height:clamp(54px,15vw,72px);
+    border-radius:clamp(15px,4.4vw,20px);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 16px rgba(0,0,0,.15);
+    overflow:hidden;color:var(--amber);
+  }
+  .icon svg{width:58%;height:58%}
+  .icon img{width:100%;height:100%;object-fit:cover;display:block}
+  .icon--cash{background:linear-gradient(160deg,var(--teal-light),var(--teal-dark));color:var(--amber)}
+  .icon--bot{background:linear-gradient(160deg,var(--coral),var(--coral-deep));color:#FFF3E6}
+  .icon--lect{background:linear-gradient(160deg,var(--indigo),var(--indigo-deep));color:var(--amber-light)}
+  .icon--letter{background:linear-gradient(160deg,var(--teal-light),var(--teal-dark));color:#FFF9EE;font-size:clamp(22px,6vw,30px);font-weight:900}
+
+  .card h3{font-size:clamp(18px,5.2vw,23px);font-weight:900;color:var(--ink);line-height:1.2}
+  .card p{margin-top:3px;font-size:clamp(12px,3.5vw,15px);font-weight:600;color:var(--muted)}
+  .tag{
+    display:inline-block;margin-top:6px;
+    font-size:clamp(10px,2.9vw,12px);font-weight:800;
+    color:var(--teal);background:#EAF4EF;
+    padding:2px 9px;border-radius:8px;white-space:nowrap;
+  }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    font-family:inherit;font-size:clamp(13px,3.8vw,16px);font-weight:900;
+    padding:11px 14px;border-radius:14px;min-height:44px;white-space:nowrap;
+    transition:transform .12s ease;
+  }
+  .btn svg{width:1.05em;height:1.05em;flex:0 0 auto}
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .btn--download{
+    background:linear-gradient(160deg,var(--amber-light),var(--amber) 60%,var(--amber-deep));
+    color:var(--teal-deep);box-shadow:0 8px 16px rgba(240,169,58,.4);
+  }
+  .btn--open{background:#FFFFFF;color:var(--teal);border:2.5px solid var(--teal);padding:9px 12px}
+
+  /* ---------- أماكن الإعلانات ---------- */
+  .ad-slot{width:100%;border-radius:16px;margin-bottom:clamp(12px,3.4vw,16px);overflow:hidden}
+  .ad-slot--top{min-height:110px}
+  .ad-slot--bottom{min-height:80px;margin-top:2px}
+  /* الشكل المتقطع ده بيظهر بس طول ما المكان فاضي، وبيختفي لوحده بعد ما تحط كود الإعلان جواه */
+  .ad-slot:empty{
+    border:2px dashed var(--amber);
+    background:repeating-linear-gradient(135deg,#FFFBF2,#FFFBF2 12px,#FFF4DF 12px,#FFF4DF 24px);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .ad-slot:empty::after{content:"مساحة إعلان";font-size:12px;font-weight:800;color:#A9884A;letter-spacing:.3px}
+
+  /* ---------- الفوتر ---------- */
+  footer{padding:clamp(6px,2vw,10px) clamp(16px,4.5vw,24px) clamp(28px,7vw,40px)}
+  .foot-line{display:flex;align-items:center;gap:10px;color:#7B8B85;font-size:clamp(11px,3.1vw,13px);font-weight:700}
+  .foot-line .rule{flex:1;height:1.5px;background:#DED3C2}
+  .foot-name{margin-top:10px;text-align:center;font-size:clamp(12px,3.3vw,14px);font-weight:800;color:var(--teal)}
+
+  .empty-note{padding:18px;text-align:center;color:var(--muted);font-weight:700;font-size:14px}
+
+  @media (max-width:359px){
+    .card{grid-template-columns:auto 1fr}
+    .card .btn{grid-column:1 / -1;margin-top:4px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="glow"></div>
+  <svg class="pattern" viewBox="0 0 560 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="star" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M30 4 L37 20 L54 23 L42 35 L45 52 L30 44 L15 52 L18 35 L6 23 L23 20 Z"
+              fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+      </pattern>
+    </defs>
+    <rect width="560" height="260" fill="url(#star)"/>
+  </svg>
+
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <path d="M14 80 V28 L50 62 L86 28 V80" fill="none" stroke="#0E6B5B" stroke-width="12"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>Memy <span>Apps</span></h1>
+      <p>كل تطبيقاتي في مكان واحد</p>
+    </div>
+  </div>
+
+  <div class="headline">نزّل التطبيق على طول، من غير متجر</div>
+</header>
+
+<main class="wrap">
+
+  <div class="section-head">
+    <h2>التطبيقات</h2>
+    <span class="chip" id="count">3 تطبيقات</span>
+  </div>
+
+  <!-- ============ إعلان علوي (AdSense) ============
+       لما يبقى عندك كود أدسنس: الصق كود الوحدة (وسم ins + السكربت) جوه الـ div اللي تحت ده.
+       الشكل المتقطع "مساحة إعلان" بيختفي لوحده أول ما تحط كود جواه، والمساحة محجوزة مسبقًا
+       فالتصميم مش هيتكسر ولا هيحصل قفزة في الصفحة. -->
+  <div class="ad-slot ad-slot--top" data-ad-slot="top"><!-- كود إعلان أدسنس هنا --></div>
+
+  <div id="apps"></div>
+
+  <noscript>
+    <p class="empty-note">
+      <a href="apps/MemyCash-latest.apk">Memy Cash</a> ·
+      <a href="https://mohamedmemyatallah2006-cpu.github.io/study-bot/">بوت المذاكرة</a> ·
+      <a href="https://mohamedmemyatallah2006-cpu.github.io/lecture-finder/">محاضرتي فين؟</a>
+    </p>
+  </noscript>
+
+  <!-- ============ إعلان سفلي (AdSense) ============
+       نفس الفكرة: الصق كود الوحدة الصغيرة جوه الـ div ده. -->
+  <div class="ad-slot ad-slot--bottom" data-ad-slot="bottom"><!-- كود إعلان أدسنس هنا --></div>
+
+</main>
+
+<footer class="wrap">
+  <div class="foot-line"><span>تطبيقات جديدة قريبًا</span><span class="rule"></span></div>
+  <div class="foot-name">من محمد ميمي عطالله</div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* أيقونات جاهزة (لو التطبيق مالوش صورة) */
+  var ICONS = {
+    "svg:cash": '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="18" width="72" height="34" rx="8"/><path d="M22 52v30h56V52"/><path d="M36 34h28"/><circle cx="72" cy="34" r="5" fill="currentColor" stroke="none"/><path d="M34 66h32"/></svg>',
+    "svg:bot": '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 26h64a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H48L28 88V72H18a10 10 0 0 1-10-10V36a10 10 0 0 1 10-10z"/><path d="M36 48h28"/><path d="M36 60h18"/></svg>',
+    "svg:lect": '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 88s28-24 28-46a28 28 0 1 0-56 0c0 22 28 46 28 46z"/><circle cx="50" cy="40" r="12"/></svg>'
+  };
+  var TILES = ["icon--cash", "icon--bot", "icon--lect"];
+
+  /* القائمة الافتراضية: بتظهر لو apps.json لسه مش موجود */
+  var DEFAULT_APPS = [
+    { name: "Memy Cash", desc: "كاشير للمحلات: بيع ومخزون وحسابات", tag: "أندرويد · APK",
+      type: "apk", url: "apps/MemyCash-latest.apk",
+      icon: "svg:cash" },
+    { name: "بوت المذاكرة", desc: "مساعد مذاكرة بالعربي على مقرراتك", tag: "من المتصفح",
+      type: "web", url: "https://mohamedmemyatallah2006-cpu.github.io/study-bot/", icon: "svg:bot" },
+    { name: "محاضرتي فين؟", desc: "جدول محاضراتك والسكاشن الجاية", tag: "من المتصفح",
+      type: "web", url: "https://mohamedmemyatallah2006-cpu.github.io/lecture-finder/", icon: "svg:lect" }
+  ];
+
+  var DL_ICON = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 16v44"/><path d="M30 42l20 20 20-20"/><path d="M18 80h64"/></svg>';
+  var PLAY_ICON = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 18l38 32-38 32z"/></svg>';
+
+  var listEl = document.getElementById("apps");
+  var countEl = document.getElementById("count");
+
+  function safeUrl(u) {
+    if (typeof u !== "string") return "";
+    u = u.trim();
+    if (/^(https?:\/\/|mailto:)/i.test(u)) return u;
+    /* لينك مباشر جوه نفس الريبو، زي apps/MemyCash-latest.apk */
+    if (/^apps\/[^\s"'<>]+$/i.test(u)) return u;
+    return "";
+  }
+  function safeImage(u) {
+    return typeof u === "string" && /^(https?:\/\/|data:image\/)/i.test(u.trim()) ? u.trim() : "";
+  }
+  function countLabel(n) {
+    if (n === 0) return "مفيش تطبيقات";
+    if (n === 1) return "تطبيق واحد";
+    if (n === 2) return "تطبيقين";
+    if (n <= 10) return n + " تطبيقات";
+    return n + " تطبيق";
+  }
+
+  function iconNode(app, index) {
+    var box = document.createElement("div");
+    var icon = (app.icon || "").trim();
+    if (ICONS[icon]) {
+      box.className = "icon " + TILES[index % TILES.length];
+      box.innerHTML = ICONS[icon];
+      box.setAttribute("aria-hidden", "true");
+      return box;
+    }
+    var img = safeImage(icon);
+    if (img) {
+      box.className = "icon icon--letter";
+      box.style.background = "#0E6B5B";
+      var el = document.createElement("img");
+      el.src = img;
+      el.alt = "";
+      el.loading = "lazy";
+      box.appendChild(el);
+      return box;
+    }
+    box.className = "icon icon--letter " + TILES[index % TILES.length];
+    box.textContent = (app.name || "?").trim().charAt(0) || "?";
+    box.setAttribute("aria-hidden", "true");
+    return box;
+  }
+
+  function cardNode(app, index) {
+    var isApk = (app.type === "apk");
+    var card = document.createElement("article");
+    card.className = "card";
+
+    card.appendChild(iconNode(app, index));
+
+    var body = document.createElement("div");
+    body.className = "card-body";
+    var h3 = document.createElement("h3");
+    h3.textContent = app.name || "تطبيق";
+    var p = document.createElement("p");
+    p.textContent = app.desc || "";
+    body.appendChild(h3);
+    if (app.desc) body.appendChild(p);
+    if (app.tag) {
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = app.tag;
+      body.appendChild(tag);
+    }
+    card.appendChild(body);
+
+    var url = safeUrl(app.url);
+    if (url) {
+      var a = document.createElement("a");
+      a.className = "btn " + (isApk ? "btn--download" : "btn--open");
+      a.href = url;
+      a.rel = "noopener";
+      if (!isApk) { a.target = "_blank"; }
+      a.innerHTML = isApk ? DL_ICON : PLAY_ICON;
+      a.appendChild(document.createTextNode(isApk ? "تحميل" : "افتح"));
+      a.setAttribute("aria-label", (isApk ? "تحميل " : "افتح ") + (app.name || ""));
+      card.appendChild(a);
+    }
+    return card;
+  }
+
+  function render(apps) {
+    listEl.textContent = "";
+    var list = Array.isArray(apps) ? apps.filter(function (a) { return a && a.name; }) : [];
+    countEl.textContent = countLabel(list.length);
+    if (!list.length) {
+      var note = document.createElement("p");
+      note.className = "empty-note";
+      note.textContent = "لسه مفيش تطبيقات مضافة.";
+      listEl.appendChild(note);
+      return;
+    }
+    list.forEach(function (app, i) { listEl.appendChild(cardNode(app, i)); });
+  }
+
+  render(DEFAULT_APPS);
+
+  /* نقرأ apps.json لو موجود، ونستخدمه بدل القائمة الافتراضية */
+  if (window.fetch) {
+    fetch("apps.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        var apps = Array.isArray(data) ? data : data.apps;
+        if (Array.isArray(apps) && apps.length) render(apps);
+      })
+      .catch(function () { /* مفيش apps.json؟ نكمل بالقائمة الافتراضية */ });
+  }
+})();
+</script>
+
+</body>
+  </html>
