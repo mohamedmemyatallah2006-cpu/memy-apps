@@ -28,12 +28,12 @@
   a{color:var(--teal)}
   button{font-family:inherit;cursor:pointer}
 
-  /* شاشة الكود */
   #lock{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}
   .lock-card{width:100%;max-width:380px;background:#fff;border-radius:26px;padding:26px 22px 22px;box-shadow:var(--shadow);text-align:center}
   .lock-logo{width:64px;height:64px;border-radius:19px;margin:0 auto 14px;background:linear-gradient(160deg,var(--teal-light),var(--teal-dark));display:flex;align-items:center;justify-content:center;color:var(--amber);font-size:30px;font-weight:900;box-shadow:0 10px 20px rgba(0,0,0,.16)}
   .lock-card h1{font-size:21px;font-weight:900;color:var(--teal)}
   .lock-card p.sub{font-size:13px;font-weight:600;color:var(--muted);margin-top:4px}
+  .lock-note{font-size:11px;font-weight:700;color:#8A9A94;margin-top:10px}
 
   .field{margin-top:16px;text-align:start}
   .field label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px}
@@ -42,7 +42,7 @@
     background:#FFFDF8;border:2px solid var(--line);border-radius:13px;padding:11px 13px;outline:none;
   }
   input:focus,select:focus,textarea:focus{border-color:var(--teal)}
-  textarea{resize:vertical;min-height:150px;line-height:1.5}
+  textarea{resize:vertical;min-height:130px;line-height:1.5}
   .msg{margin-top:10px;font-size:12.5px;font-weight:800;min-height:18px}
   .msg.err{color:var(--danger)}
   .msg.ok{color:var(--teal)}
@@ -53,13 +53,11 @@
   .btn-teal{background:var(--teal);color:#fff}
   .btn-ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
   .btn-quiet{background:#F1EADD;color:var(--teal-deep)}
-  .btn-danger{background:#FBEAE7;color:var(--danger)}
   .btn-block{width:100%;margin-top:16px}
   .btn-sm{font-size:12.5px;padding:7px 10px;min-height:36px;border-radius:10px}
 
-  /* التطبيق */
   #app[hidden],#lock[hidden]{display:none!important}
-  .topbar{background:linear-gradient(150deg,var(--teal-light),var(--teal) 55%,var(--teal-deep));border-radius:0 0 26px 26px;padding:18px clamp(14px,4vw,20px);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+  .topbar{background:linear-gradient(150deg,var(--teal-light),var(--teal) 55%,var(--teal-deep));border-radius:0 0 26px 26px;padding:18px clamp(14px,4vw,20px);margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .topbar .mark{width:42px;height:42px;border-radius:13px;flex:0 0 auto;background:linear-gradient(160deg,var(--amber-light),var(--amber) 55%,var(--amber-deep));display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:22px;font-weight:900}
   .topbar h1{font-size:17px;font-weight:900;color:#FFF9EE;line-height:1.15}
   .topbar p{font-size:11.5px;font-weight:600;color:#D9EDE6}
@@ -74,20 +72,23 @@
   .row-actions .btn{flex:1 1 45%}
 
   .result{margin-top:14px;border:2px solid var(--amber);background:#FFFAF0;border-radius:14px;padding:12px}
-  .result .code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:13.5px;font-weight:800;color:var(--teal-deep);word-break:break-all;background:#fff;border-radius:9px;padding:9px 10px;border:1px solid #F0E2C6}
-  .result .line{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
-  .result .line b{color:var(--ink)}
+  .code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:13px;font-weight:800;color:var(--teal-deep);word-break:break-all;background:#fff;border-radius:9px;padding:9px 10px;border:1px solid #F0E2C6}
+  .line{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .line b{color:var(--ink)}
 
   .item{border:2px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
-  .item .code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:11.5px;font-weight:800;color:var(--teal-deep);word-break:break-all}
+  .item.imp{border-style:dashed}
+  .item .code{font-size:11.5px}
   .item .name{margin-top:6px;font-size:14px;font-weight:900}
   .item .meta{margin-top:2px;font-size:11.5px;font-weight:700;color:var(--muted)}
   .pill{display:inline-block;font-size:10.5px;font-weight:900;padding:1px 8px;border-radius:7px;margin-inline-start:6px}
   .pill.on{background:#E4F4EE;color:#0E6B5B}
   .pill.off{background:#FBEAE7;color:var(--danger)}
   .pill.exp{background:#FFF0D6;color:#8A6A2A}
+  .pill.imp{background:#EEF0F7;color:#4A4E69}
   .item .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
   .item .acts button{border:none;border-radius:9px;font-weight:900;font-size:12px;padding:6px 10px;min-height:34px}
+  .item .acts button:disabled{opacity:.45;cursor:not-allowed}
   .item .acts .copy{background:#EAF4EF;color:var(--teal)}
   .item .acts .renew{background:linear-gradient(160deg,var(--amber-light),var(--amber-deep));color:var(--teal-deep)}
   .item .acts .toggle{background:#F1EADD;color:var(--teal-deep)}
@@ -99,11 +100,18 @@
   .steps li{margin-bottom:6px}
   .warn{font-size:11.5px;font-weight:700;color:#8A6A2A;background:#FFF6DF;border-radius:10px;padding:9px 11px;margin-top:10px}
   .empty{font-size:13px;font-weight:600;color:var(--muted)}
+  .sync-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#EAF4EF}
+  .sync-chip.ok{background:#1E8E6F;color:#fff}
+  .sync-chip.err{background:#7A2E22;color:#FFE6E1}
+  .sync-chip.busy{background:#F0A93A;color:#3A2A00}
+  .gh-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .gh-row .btn{flex:1 1 45%}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+
 </style>
 </head>
 <body>
 
-<!-- ============ شاشة الكود ============ -->
 <div id="lock">
   <form class="lock-card" id="lockForm" autocomplete="off">
     <div class="lock-logo">م</div>
@@ -115,25 +123,26 @@
     </div>
     <button class="btn btn-primary btn-block" type="submit">دخول</button>
     <p class="msg err" id="lockMsg"></p>
+    <p class="lock-note" id="lockNote">بنتأكد من الكود…</p>
   </form>
 </div>
 
-<!-- ============ اللوحة ============ -->
 <div id="app" hidden>
 
   <div class="topbar">
     <div class="mark">م</div>
     <div>
       <h1>Memy Cash — لوحة الأدمن</h1>
-      <p>أكواد المحلات وملف licenses.json</p>
+      <p id="codeSource">أكواد المحلات وملف licenses.json</p>
     </div>
     <div class="spacer"></div>
+    <span class="sync-chip" id="syncChip">مزامنة</span>
     <button class="btn btn-sm btn-quiet" id="logout">خروج</button>
   </div>
 
   <div class="wrap">
 
-    <!-- توليد كود -->
+
     <section class="panel">
       <h2>توليد كود محل</h2>
       <p class="hint">اسم المحل وعدد الشهور. الكود بيتولد بنفس منطق البرنامج، فالبرنامج بيقبله أوفلاين.</p>
@@ -176,14 +185,67 @@
       </div>
     </section>
 
-    <!-- القائمة -->
     <section class="panel">
       <h2>الأكواد</h2>
       <p class="hint">التجديد بيعمل كود جديد بنفس الرقم التسلسلي — ابعت الجديد للمحل.</p>
       <div id="list"></div>
     </section>
 
-    <!-- التصدير -->
+    <section class="panel">
+      <h2>استيراد من licenses.json</h2>
+      <p class="hint">لو غيّرت التليفون، هات الملف من الريبو عشان القائمة متبقاش فاضية.</p>
+      <div class="row-actions">
+        <button class="btn btn-teal" type="button" id="impFetch">هات الملف من الريبو</button>
+        <button class="btn btn-ghost" type="button" id="impToggle">أو الصق الملف هنا</button>
+      </div>
+      <div id="impBox" hidden>
+        <div class="field">
+          <textarea id="impText" placeholder='{"list":[{"hash":"...","state":"active","exp":1804895999999}]}' spellcheck="false"></textarea>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-quiet" type="button" id="impDo">استورد من النص</button>
+        </div>
+      </div>
+      <p class="msg" id="impMsg"></p>
+      <div class="warn">
+        ملف licenses.json فيه hash والحالة وتاريخ الانتهاء بس — مفيش أسماء ولا أكواد كاملة. العناصر المستوردة بتظهر بعلامة «مستورد» وبتفضل زي ما هي في التصدير،
+        والتجديد بيحتاج الكود والاسم، فخُدهم من النسخة المحفوظة عندك (النسخة الاحتياطية أو الملف اللي صدّرته قبل كده).
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>كود الدخول</h2>
+      <p class="hint">بيتخزن hash بس في ملف admin-code.json في ريبو المتجر، فالكود نفسه مش مكتوب في أي حتة.</p>
+      <div class="line" id="codeState"></div>
+
+      <div class="field">
+        <label for="nc1">الكود الجديد</label>
+        <input id="nc1" type="password" placeholder="12 حرف أو أكتر" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="nc2">تأكيد الكود الجديد</label>
+        <input id="nc2" type="password" placeholder="اكتبه تاني" autocomplete="off">
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-primary" type="button" id="mkCode">ولّد admin-code.json</button>
+      </div>
+      <p class="msg" id="ncMsg"></p>
+
+      <div class="result" id="ncResult" hidden>
+        <div class="code" id="ncJson"></div>
+        <div class="row-actions">
+          <button class="btn btn-teal" type="button" id="ncCopy">نسخ الملف</button>
+          <button class="btn btn-ghost" type="button" id="ncPush">احفظه على جيت هب</button>
+        </div>
+        <div class="line">الصقه في ملف <b>admin-code.json</b> في ريبو المتجر واعمل Commit، وبعدها الكود القديم بيقف والجديد بس هو اللي يفتح.</div>
+      </div>
+
+      <div class="warn">
+        الكود ده هو اللي بيفتح لوحة الأدمن، وأي حد يعرف الـhash يقدر يجرب كلمات عليه، فخليه طويل (12 حرف أو أكتر) ومش كلمة من القاموس.
+        ملف admin-code.json نفسه عام، ومكتوب فيه الـhash بس.
+      </div>
+    </section>
+
     <section class="panel">
       <h2>ملف licenses.json</h2>
       <p class="hint">ده اللي البرنامج بيقراه عشان يوقف أو يقفل أي كود.</p>
@@ -201,10 +263,55 @@
       </ol>
 
       <div class="warn">
-        التخزين هنا في المتصفح ده بس (على تليفونك). لو مسحت بيانات المتصفح أو غيّرت الجهاز، الأكواد هتضيع — صدّر الملف واحفظه عندك كنسخة احتياطية.
-        وكود الدخول حماية شكلية (أي حد يفتح كود الصفحة يشوفه)، فغيّره من أول الملف.
+        التخزين هنا في المتصفح ده بس (على تليفونك). لو مسحت بيانات المتصفح أو غيّرت الجهاز، الأكواد هتضيع — استخدم «استيراد من licenses.json» وارجع للنسخة المحفوظة عندك.
       </div>
     </section>
+
+    <section class="panel">
+      <h2>الحفظ على جيت هب</h2>
+      <p class="hint">أي تعديل في الأكواد بيتحفظ تلقائيًا على الريبو من غير لزق يدوي.</p>
+      <div class="line" id="syncLine">مفيش توكن لسه — الحفظ على جيت هب مقفول، والتصدير اليدوي شغال عادي.</div>
+      <p class="msg" id="syncMsg"></p>
+      <div class="gh-row">
+        <button class="btn btn-teal" type="button" id="syncNow">احفظ دلوقتي</button>
+        <button class="btn btn-ghost" type="button" id="syncPull">تحديث من جيت هب</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>إعدادات جيت هب</h2>
+      <p class="hint">توكن GitHub بيخلي الصفحة تكتب في الريبو لوحدها.</p>
+      <div class="field">
+        <label for="ghToken">GitHub token</label>
+        <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="ghOwner">الحساب</label>
+          <input id="ghOwner" type="text" dir="ltr" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="ghStore">ريبو المتجر</label>
+          <input id="ghStore" type="text" dir="ltr" spellcheck="false">
+        </div>
+      </div>
+      <div class="field">
+        <label for="ghApp">ريبو البرنامج (فيه licenses.json)</label>
+        <input id="ghApp" type="text" dir="ltr" spellcheck="false">
+      </div>
+      <div class="gh-row">
+        <button class="btn btn-primary" type="button" id="ghSave">احفظ التوكن</button>
+        <button class="btn btn-quiet" type="button" id="ghClear">امسح التوكن</button>
+      </div>
+      <p class="msg" id="ghMsg"></p>
+
+      <div class="warn">
+        التوكن بيتخزن على التليفون ده بس (في المتصفح)، ومحدش يشاركه. لو مسحت بيانات المتصفح هتحتاج تلزقه تاني.
+        ولازم يكون معاه صلاحية <b>Contents: Read and write</b> على الريبوهين: <b>memy-apps</b> و<b>memy-cash</b>
+        (الأول عشان admin-code.json، والتاني عشان licenses.json اللي البرنامج بيقراه).
+      </div>
+    </section>
+
 
   </div>
 </div>
@@ -214,7 +321,9 @@
   "use strict";
 
   /* ====== إعدادات ====== */
-  var ACCESS_CODE = "memy2026";              // غيّره لأي كلمة تحبها
+  var DEFAULT_CODE = "memy2026";                                  // بيشتغل لحد ما admin-code.json يتعمل
+  var CODE_FILE = "admin-code.json";                              // في ريبو المتجر
+  var LICENSES_URL = "https://mohamedmemyatallah2006-cpu.github.io/memy-cash/licenses.json";
   var STORAGE_KEY = "memycash.admin.page.v1";
 
   /* لازم يكونوا زي اللي في index.html بتاع البرنامج بالظبط */
@@ -264,6 +373,15 @@
     for (i = 0; i < 8; i++) { out[i * 4] = (H[i] >>> 24) & 255; out[i * 4 + 1] = (H[i] >>> 16) & 255; out[i * 4 + 2] = (H[i] >>> 8) & 255; out[i * 4 + 3] = H[i] & 255; }
     return out;
   }
+  function toHex(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += ('0' + bytes[i].toString(16)).slice(-2); return s; }
+  function utf8(str) {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+    var a = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) a[i] = str.charCodeAt(i) & 255;
+    return a;
+  }
+  function sha256hex(str) { return toHex(sha256(utf8(String(str)))); }
+
   function hmac(key, msg) {
     var b = 64, k = new Uint8Array(b), i;
     for (i = 0; i < b; i++) k[i] = i < key.length ? key[i] : 0;
@@ -309,7 +427,6 @@
     return nameDecode(vals);
   }
 
-  /* توليد الكود — نفس صيغة البرنامج */
   function licMake(months, expDay, serial, name) {
     var nb = nameBytes(name || '');
     var p = new Uint8Array(17);
@@ -349,35 +466,34 @@
     return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), Math.min(d.getUTCDate(), last), 23, 59, 59, 999);
   }
   function normCode(s) { return String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); }
-  function codeHash(code) {
-    var n = normCode(code);
-    var b = new Uint8Array(n.length);
-    for (var i = 0; i < n.length; i++) b[i] = n.charCodeAt(i) & 255;
-    var h = sha256(b), s = '';
-    for (var j = 0; j < h.length; j++) s += ('0' + h[j].toString(16)).slice(-2);
-    return s;
-  }
+  function codeHash(code) { return sha256hex(normCode(code)); }
   function dstr(ms) {
     var d = new Date(ms), p = function (n) { return (n < 10 ? '0' : '') + n; };
     return d.getUTCDate() + '/' + p(d.getUTCMonth() + 1) + '/' + d.getUTCFullYear();
   }
   function durLabel(m) { return m === 1 ? 'شهر' : m === 12 ? 'سنة' : m + ' شهور'; }
 
-  /* ====== حالة الصفحة ====== */
+  /* ====== حالة ====== */
   var $ = function (id) { return document.getElementById(id); };
-  var state = { codes: [], last: null };
+  var state = { codes: [], last: null, hash: null, codeSource: 'default' };
 
   function load() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       var d = JSON.parse(raw);
-      if (d && Array.isArray(d.codes)) state.codes = d.codes;
+      if (d && Array.isArray(d.codes)) {
+        state.codes = d.codes.map(function (c) {
+          if (c.expMs === undefined) c.expMs = c.expDay !== undefined ? licExp(c.expDay) : 0;
+          return c;
+        });
+      }
     } catch (e) {}
   }
   function save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ codes: state.codes })); }
     catch (e) { setMsg("genMsg", "المتصفح مش قادر يحفظ (مساحة مليانة؟).", "err"); }
+    queueSaveLicenses();
   }
   function nextSerial() {
     var mx = 1000;
@@ -385,13 +501,35 @@
     return (mx + 1) % 65536;
   }
 
-  /* ====== الدخول ====== */
+  /* ====== كود الدخول ====== */
+  function loadCodeHash() {
+    if (!window.fetch) { setLockNote(); return Promise.resolve(); }
+    return fetch(CODE_FILE + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var h = j && String(j.hash || "").trim().toLowerCase();
+        if (h && /^[0-9a-f]{64}$/.test(h)) { state.hash = h; state.codeSource = "file"; }
+        else { state.hash = null; state.codeSource = "default"; }
+      })
+      .catch(function () { state.hash = null; state.codeSource = "default"; })
+      .then(setLockNote);
+  }
+  function setLockNote() {
+    var el = $("lockNote");
+    if (!el) return;
+    el.textContent = state.codeSource === "file"
+      ? "الكود بيتحقق من admin-code.json"
+      : "لسه مفيش admin-code.json — الكود الافتراضي شغال";
+  }
+
   $("lockForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    if ($("code").value.trim() === ACCESS_CODE) {
+    var v = $("code").value;
+    var ok = state.hash ? (sha256hex(v) === state.hash) : (v.trim() === DEFAULT_CODE);
+    if (ok) {
       $("lock").hidden = true;
       $("app").hidden = false;
-      load(); paint(); resetGen();
+      load(); paint(); resetGen(); paintCodeState(); initSync();
     } else {
       $("lockMsg").textContent = "الكود غلط، جرب تاني.";
     }
@@ -400,6 +538,15 @@
     $("app").hidden = true; $("lock").hidden = false;
     $("code").value = ""; $("lockMsg").textContent = "";
   });
+
+  function paintCodeState() {
+    $("codeSource").textContent = state.codeSource === "file"
+      ? "كود الدخول من admin-code.json"
+      : "كود الدخول الافتراضي (لسه مفيش admin-code.json)";
+    $("codeState").innerHTML = state.codeSource === "file"
+      ? "الكود الحالي محفوظ كـhash في <b>admin-code.json</b>، يعني شغال من أي تليفون."
+      : "مفيش <b>admin-code.json</b> لسه، فالكود الافتراضي <b>" + DEFAULT_CODE + "</b> هو الشغال. ولّد ملف تحت عشان يبقى كودك انت.";
+  }
 
   /* ====== توليد ====== */
   function resetGen() {
@@ -412,9 +559,6 @@
     var name = $("g-name").value.trim();
     var months = Number($("g-months").value);
     if (!name) { setMsg("genMsg", "اكتب اسم المحل.", "err"); return; }
-    if (!/[\u0621-\u064A]/.test(nameNorm(name)) && nameNorm(name).length < 2) {
-      setMsg("genMsg", "الاسم لازم يكون حروف عربي أو إنجليزي/أرقام (الأسماء العربية أفضل).", "err"); return;
-    }
     var serial = nextSerial();
     var expMs = addMonthsUTC(months, Date.now());
     var expDay = dayFromTs(expMs);
@@ -422,10 +566,10 @@
     var parsed = licParse(code);
     if (!parsed) { setMsg("genMsg", "حصلت مشكلة في التوليد، جرب تاني.", "err"); return; }
     setMsg("genMsg", "", "");
-    state.last = { code: code, name: parsed.name || nameNorm(name), months: parsed.months, expDay: parsed.expDay, serial: parsed.serial };
+    state.last = { code: code, name: parsed.name || nameNorm(name), months: parsed.months, expMs: licExp(parsed.expDay), serial: parsed.serial };
     $("genCode").textContent = code;
     $("genName").textContent = state.last.name;
-    $("genExp").textContent = dstr(licExp(parsed.expDay));
+    $("genExp").textContent = dstr(state.last.expMs);
     $("genMonths").textContent = durLabel(parsed.months);
     $("genSerial").textContent = String(parsed.serial);
     $("g-serial").value = String(parsed.serial);
@@ -433,8 +577,7 @@
   });
 
   $("genCopy").addEventListener("click", function () {
-    if (!state.last) return;
-    copyText(state.last.code, "genMsg", "اتنسخ الكود.");
+    if (state.last) copyText(state.last.code, "genMsg", "اتنسخ الكود.");
   });
 
   $("genAdd").addEventListener("click", function () {
@@ -444,7 +587,7 @@
     }
     state.codes.push({
       serial: state.last.serial, code: state.last.code, name: state.last.name,
-      months: state.last.months, expDay: state.last.expDay, disabled: false
+      months: state.last.months, expMs: state.last.expMs, disabled: false
     });
     save(); paint(); resetGen();
     $("g-name").value = "";
@@ -454,7 +597,7 @@
   /* ====== القائمة ====== */
   function stateOf(c) {
     if (c.disabled) return { k: "off", label: "موقوف" };
-    if (Date.now() > licExp(c.expDay)) return { k: "exp", label: "خلص" };
+    if (c.expMs && Date.now() > c.expMs) return { k: "exp", label: "خلص" };
     return { k: "on", label: "شغال" };
   }
 
@@ -464,19 +607,20 @@
     if (!state.codes.length) {
       var p = document.createElement("p");
       p.className = "empty";
-      p.textContent = "لسه مفيش أكواد. ولّد أول كود من فوق.";
+      p.textContent = "لسه مفيش أكواد. ولّد أول كود من فوق، أو استورد القائمة من licenses.json.";
       list.appendChild(p);
     }
-    state.codes.slice().sort(function (a, b) { return Number(a.serial) - Number(b.serial); }).forEach(function (c) {
+    state.codes.slice().sort(function (a, b) { return (Number(a.serial) || 1e9) - (Number(b.serial) || 1e9); }).forEach(function (c) {
       var idx = state.codes.indexOf(c);
       var st = stateOf(c);
+      var imported = !c.code;
 
       var item = document.createElement("div");
-      item.className = "item";
+      item.className = "item" + (imported ? " imp" : "");
 
       var codeEl = document.createElement("div");
       codeEl.className = "code";
-      codeEl.textContent = c.code;
+      codeEl.textContent = c.code || ("hash: " + (c.hash || "").slice(0, 32) + "…");
       item.appendChild(codeEl);
 
       var nm = document.createElement("div");
@@ -486,11 +630,16 @@
       pill.className = "pill " + st.k;
       pill.textContent = st.label;
       nm.appendChild(pill);
+      if (imported) {
+        var pi = document.createElement("span");
+        pi.className = "pill imp"; pi.textContent = "مستورد";
+        nm.appendChild(pi);
+      }
       item.appendChild(nm);
 
       var meta = document.createElement("div");
       meta.className = "meta";
-      meta.textContent = "بينتهي " + dstr(licExp(c.expDay)) + " · تسلسل " + c.serial;
+      meta.textContent = (c.expMs ? "بينتهي " + dstr(c.expMs) : "بدون تاريخ انتهاء") + (c.serial ? " · تسلسل " + c.serial : "");
       item.appendChild(meta);
 
       var acts = document.createElement("div");
@@ -498,6 +647,7 @@
 
       var bCopy = document.createElement("button");
       bCopy.className = "copy"; bCopy.type = "button"; bCopy.textContent = "نسخ";
+      bCopy.disabled = imported;
       bCopy.addEventListener("click", function () { copyText(c.code, "exportMsg", "اتنسخ الكود."); });
       acts.appendChild(bCopy);
 
@@ -508,20 +658,23 @@
         if (m === 3) o.selected = true;
         sel.appendChild(o);
       });
+      sel.disabled = imported;
       acts.appendChild(sel);
 
       var bRenew = document.createElement("button");
       bRenew.className = "renew"; bRenew.type = "button"; bRenew.textContent = "تجديد";
+      bRenew.disabled = imported;
       bRenew.addEventListener("click", function () {
         var m = Number(sel.value);
-        var base = Math.max(Date.now(), licExp(c.expDay));
+        var base = Math.max(Date.now(), c.expMs || 0);
         var expDay = dayFromTs(addMonthsUTC(m, base));
         var newCode = licMake(m, expDay, Number(c.serial), c.name || "");
         var parsed = licParse(newCode);
         if (!parsed) { setMsg("exportMsg", "التجديد فشل، جرب تاني.", "err"); return; }
-        c.code = newCode; c.expDay = parsed.expDay; c.months = parsed.months; c.disabled = false;
+        c.code = newCode; c.expMs = licExp(parsed.expDay); c.months = parsed.months; c.disabled = false;
+        delete c.hash;
         save(); paint();
-        setMsg("exportMsg", "اتجدد " + (c.name || "") + " لحد " + dstr(licExp(c.expDay)) + " — ابعت الكود الجديد للمحل.", "ok");
+        setMsg("exportMsg", "اتجدد " + (c.name || "") + " لحد " + dstr(c.expMs) + " — ابعت الكود الجديد للمحل.", "ok");
       });
       acts.appendChild(bRenew);
 
@@ -537,7 +690,7 @@
       var bDel = document.createElement("button");
       bDel.className = "del"; bDel.type = "button"; bDel.textContent = "حذف";
       bDel.addEventListener("click", function () {
-        if (!confirm("تحذف كود «" + (c.name || "") + "»؟ البرنامج هيقفل المحل ده بعد ما تصدّر الملف.")) return;
+        if (!confirm("تحذف «" + (c.name || "الكود") + "» من القائمة؟ البرنامج هيقفل المحل ده بعد ما تصدّر الملف.")) return;
         state.codes.splice(idx, 1); save(); paint();
       });
       acts.appendChild(bDel);
@@ -547,10 +700,105 @@
     });
 
     var out = { list: state.codes.map(function (c) {
-      return { hash: codeHash(c.code), state: c.disabled ? "stopped" : "active", exp: licExp(c.expDay) };
+      return { hash: c.hash || codeHash(c.code), state: c.disabled ? "stopped" : "active", exp: c.expMs || 0 };
     }) };
     $("export").value = JSON.stringify(out, null, 2);
   }
+
+  /* ====== استيراد licenses.json ====== */
+  function normList(j) {
+    var arr = null;
+    if (Object.prototype.toString.call(j) === '[object Array]') arr = j;
+    else if (j && typeof j === 'object') {
+      if (Object.prototype.toString.call(j.list) === '[object Array]') arr = j.list;
+      else if (Object.prototype.toString.call(j.codes) === '[object Array]') arr = j.codes;
+    }
+    if (!arr) return null;
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var e = arr[i];
+      if (!e || typeof e !== 'object') continue;
+      var h = String(e.hash || '').trim().toLowerCase();
+      if (!/^[0-9a-f]{64}$/.test(h)) continue;
+      var st = String(e.state || 'active').trim().toLowerCase();
+      var off = (st === 'stopped' || st === 'stop' || st === 'off' || st === 'disabled' || st === 'paused');
+      var exp = e.exp;
+      if (typeof exp !== 'number') {
+        var n = Number(exp);
+        if (!isNaN(n) && String(exp).trim() !== '') exp = n;
+        else if (typeof exp === 'string' && exp) { var t = Date.parse(exp); exp = isNaN(t) ? 0 : t; }
+        else exp = 0;
+      }
+      if (exp && exp < 1e12) exp = exp * 1000;
+      out.push({ hash: h, state: off ? 'stopped' : 'active', exp: exp || 0 });
+    }
+    return out;
+  }
+
+  function importList(list, silent) {
+    if (!list) { setMsg("impMsg", "الشكل مش مفهوم. لازم يكون فيه list فيها عناصر hash.", "err"); return; }
+    if (!list.length) { setMsg("impMsg", "الملف فاضي (0 كود) — مفيش حاجة تتستورد.", "err"); return; }
+    var added = 0, skipped = 0;
+    list.forEach(function (e) {
+      var exists = state.codes.some(function (c) { return (c.hash || codeHash(c.code)) === e.hash; });
+      if (exists) { skipped++; return; }
+      state.codes.push({
+        serial: null, code: '', name: '', expMs: e.exp || 0,
+        disabled: e.state === 'stopped', hash: e.hash, imported: true
+      });
+      added++;
+    });
+    if (added) save();
+    paint();
+    if (silent) return;
+    setMsg("impMsg", "اتضاف " + added + " عنصر" + (skipped ? " · " + skipped + " كانوا موجودين" : "") +
+      ". الأسماء والتواريخ لازم تتأكد منهم من نسخة محفوظة عندك، والملف نفسه فيه hash بس.", added ? "ok" : "err");
+  }
+
+  $("impFetch").addEventListener("click", function () {
+    setMsg("impMsg", "بنجيب الملف…", "");
+    fetch(LICENSES_URL + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j) { setMsg("impMsg", "مش قادر أجيب licenses.json من الريبو. جرّب تلصقه بإيدك.", "err"); return; }
+        importList(normList(j));
+      })
+      .catch(function () { setMsg("impMsg", "مش قادر أجيب الملف (نت؟). جرّب تلصقه بإيدك.", "err"); });
+  });
+
+  $("impToggle").addEventListener("click", function () {
+    $("impBox").hidden = !$("impBox").hidden;
+  });
+
+  $("impDo").addEventListener("click", function () {
+    var t = $("impText").value.trim();
+    if (!t) { setMsg("impMsg", "الصق محتوى licenses.json الأول.", "err"); return; }
+    try { importList(normList(JSON.parse(t))); }
+    catch (e) { setMsg("impMsg", "النص ده مش JSON سليم.", "err"); }
+  });
+
+  /* ====== تغيير كود الدخول ====== */
+  $("mkCode").addEventListener("click", function () {
+    var a = $("nc1").value, b = $("nc2").value;
+    if (a.length < 8) { setMsg("ncMsg", "خلي الكود 8 حروف على الأقل (12 أحسن).", "err"); return; }
+    if (a !== b) { setMsg("ncMsg", "الكودين مش زي بعض.", "err"); return; }
+    var h = sha256hex(a);
+    var out = { hash: h, note: "Memy Cash admin code", updated: new Date().toISOString().slice(0, 10) };
+    $("ncJson").textContent = JSON.stringify(out, null, 2);
+    $("ncResult").hidden = false;
+    setMsg("ncMsg", "", "");
+    state.pendingHash = h;
+    if (hasToken()) pushAdminCode($("ncJson").textContent, h);
+  });
+
+  $("ncPush").addEventListener("click", function () {
+    if (!state.pendingHash) { setMsg("ncMsg", "ولّد الملف الأول.", "err"); return; }
+    pushAdminCode($("ncJson").textContent, state.pendingHash);
+  });
+
+  $("ncCopy").addEventListener("click", function () {
+    copyText($("ncJson").textContent, "ncMsg", "اتنسخ. الصقه في admin-code.json واعمل Commit.");
+  });
 
   /* ====== نسخ / تنزيل ====== */
   function copyText(text, msgId, okMsg) {
@@ -585,7 +833,233 @@
     el.className = "msg" + (kind ? " " + kind : "");
   }
 
+
+  /* ====== مزامنة جيت هب ====== */
+  var GH_DEFAULT = { owner: "mohamedmemyatallah2006-cpu", store: "memy-apps", app: "memy-cash" };
+  var CFG_KEY = "memycash.admin.gh.v1";
+  var sync = { busy: false, last: 0, err: "" };
+
+  function cfgGet() { try { return JSON.parse(localStorage.getItem(CFG_KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function cfgSet(o) { try { localStorage.setItem(CFG_KEY, JSON.stringify(o)); } catch (e) {} }
+  function ghCfg() {
+    var c = cfgGet();
+    return {
+      token: String(c.token || "").trim(),
+      owner: String(c.owner || GH_DEFAULT.owner).trim() || GH_DEFAULT.owner,
+      store: String(c.store || GH_DEFAULT.store).trim() || GH_DEFAULT.store,
+      app: String(c.app || GH_DEFAULT.app).trim() || GH_DEFAULT.app,
+      lastSync: Number(c.lastSync || 0)
+    };
+  }
+  function hasToken() { return !!ghCfg().token; }
+
+  function b64enc(str) {
+    var bytes = utf8(str), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64dec(b64) {
+    var bin = atob(String(b64 || "").replace(/\s/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (typeof TextDecoder !== "undefined") return new TextDecoder().decode(bytes);
+    var s2 = ""; for (var j = 0; j < bytes.length; j++) s2 += String.fromCharCode(bytes[j]); return s2;
+  }
+
+  function ghHeaders() {
+    var c = ghCfg();
+    return { "Authorization": "Bearer " + c.token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  }
+  function ghUrl(repo, path) {
+    var c = ghCfg();
+    return "https://api.github.com/repos/" + encodeURIComponent(c.owner) + "/" + encodeURIComponent(repo) + "/contents/" + path;
+  }
+  function ghErrText(e) {
+    var m = String((e && e.message) || e || "");
+    if (m === "401") return "التوكن غلط أو منتهي. اعمله جديد من جيت هب والزقه تاني.";
+    if (m === "403") return "التوكن مش معاه صلاحية الكتابة (Contents: Read and write) على الريبو ده.";
+    if (m === "404") return "مش لاقي الريبو أو الملف. اتأكد من اسم الريبو، وإن التوكن مضاف عليه.";
+    if (m === "409" || m === "422") return "حصل تعارض في الحفظ (الملف اتغير من مكان تاني). جرّب «احفظ دلوقتي» تاني.";
+    return "مشكلة في الاتصال بجيت هب" + (m ? " (" + m + ")" : "") + ". جرّب تاني.";
+  }
+
+  function ghRead(repo, path) {
+    return fetch(ghUrl(repo, path) + "?t=" + Date.now(), { headers: ghHeaders(), cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 404) return null;
+        if (r.status === 401) throw new Error("401");
+        if (r.status === 403) throw new Error("403");
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      });
+  }
+
+  function ghWrite(repo, path, text, message, retry) {
+    return ghRead(repo, path).then(function (cur) {
+      var body = { message: message, content: b64enc(text), branch: "main" };
+      if (cur && cur.sha) body.sha = cur.sha;
+      return fetch(ghUrl(repo, path), { method: "PUT", headers: ghHeaders(), body: JSON.stringify(body) });
+    }).then(function (res) {
+      if (res.ok) return res.json();
+      if ((res.status === 409 || res.status === 422) && !retry) return ghWrite(repo, path, text, message, true);
+      if (res.status === 401) throw new Error("401");
+      if (res.status === 403) throw new Error("403");
+      if (res.status === 404) throw new Error("404");
+      if (res.status === 409 || res.status === 422) throw new Error("409");
+      throw new Error("HTTP " + res.status);
+    });
+  }
+
+  function timeStr(ms) {
+    if (!ms) return "";
+    var d = new Date(ms), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getDate() + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear() + " " +
+      p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  function paintSync() {
+    var c = ghCfg();
+    var line = $("syncLine"), chip = $("syncChip");
+    if (!line) return;
+    if (sync.busy) {
+      line.textContent = "بيحفظ على جيت هب…";
+      chip.className = "sync-chip busy"; chip.textContent = "بيحفظ…";
+      return;
+    }
+    if (!c.token) {
+      line.textContent = "مفيش توكن لسه — الحفظ على جيت هب مقفول، والتصدير اليدوي شغال عادي.";
+      chip.className = "sync-chip"; chip.textContent = "مفيش توكن";
+      return;
+    }
+    if (sync.err) {
+      line.textContent = "آخر محاولة حفظ فشلت: " + sync.err;
+      chip.className = "sync-chip err"; chip.textContent = "فشل الحفظ";
+      return;
+    }
+    if (sync.last) {
+      line.textContent = "آخر حفظ على جيت هب: " + timeStr(sync.last);
+      chip.className = "sync-chip ok"; chip.textContent = "متزامن";
+      return;
+    }
+    line.textContent = "التوكن متسجل، ولسه محصلش حفظ من الصفحة دي.";
+    chip.className = "sync-chip ok"; chip.textContent = "جاهز";
+  }
+
+  var saveTimer = null;
+  function queueSaveLicenses() {
+    if (!hasToken()) { paintSync(); return; }
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { saveTimer = null; pushLicenses(); }, 900);
+    paintSync();
+  }
+
+  function pushLicenses() {
+    if (!hasToken()) { paintSync(); return Promise.resolve(false); }
+    var text = $("export").value;
+    sync.busy = true; sync.err = ""; paintSync();
+    return ghWrite(ghCfg().app, "licenses.json", text, "Memy Cash: تحديث أكواد المحلات من لوحة الأدمن")
+      .then(function () {
+        sync.busy = false; sync.last = Date.now();
+        var c = cfgGet(); c.lastSync = sync.last; cfgSet(c);
+        paintSync(); return true;
+      })
+      .catch(function (e) {
+        sync.busy = false; sync.err = ghErrText(e); paintSync(); return false;
+      });
+  }
+
+  function pullLicenses(silent) {
+    if (!hasToken()) return Promise.resolve(false);
+    return ghRead(ghCfg().app, "licenses.json").then(function (j) {
+      if (!j || !j.content) return false;
+      var list = normList(JSON.parse(b64dec(j.content)));
+      if (!list) return false;
+      if (!list.length) { if (!silent) setMsg("syncMsg", "ملف licenses.json على جيت هب فاضي (0 كود).", "err"); return true; }
+      importList(list, true);
+      if (!silent) setMsg("syncMsg", "اتحدّث من جيت هب: " + list.length + " كود في الملف.", "ok");
+      return true;
+    }).catch(function (e) {
+      setMsg("syncMsg", ghErrText(e), "err");
+      return false;
+    });
+  }
+
+  function pushAdminCode(jsonText, hash) {
+    if (!hasToken()) { setMsg("ncMsg", "مفيش توكن — انسخ الملف والزقه في admin-code.json بإيدك.", "err"); return Promise.resolve(false); }
+    sync.busy = true; sync.err = ""; paintSync();
+    return ghWrite(ghCfg().store, "admin-code.json", jsonText, "Memy Cash: تحديث كود لوحة الأدمن")
+      .then(function () {
+        sync.busy = false; sync.last = Date.now();
+        var c = cfgGet(); c.lastSync = sync.last; cfgSet(c);
+        state.hash = hash; state.codeSource = "file";
+        paintSync(); paintCodeState();
+        setMsg("ncMsg", "اتحفظ على جيت هب. الكود الجديد شغال من دلوقتي.", "ok");
+        return true;
+      })
+      .catch(function (e) {
+        sync.busy = false; sync.err = ghErrText(e); paintSync();
+        setMsg("ncMsg", "فشل الحفظ: " + sync.err + " — انسخ الملف والزقه بإيدك.", "err");
+        return false;
+      });
+  }
+
+  function initSync() {
+    var c = ghCfg();
+    sync.last = c.lastSync;
+    $("ghOwner").value = c.owner;
+    $("ghStore").value = c.store;
+    $("ghApp").value = c.app;
+    if (c.token) $("ghToken").value = c.token;
+    paintSync();
+    if (c.token) pullLicenses(true).then(function () { paintSync(); });
+  }
+
+  $("ghSave").addEventListener("click", function () {
+    var t = $("ghToken").value.trim();
+    if (!t) { setMsg("ghMsg", "الصق التوكن الأول.", "err"); return; }
+    if (!/^(gh[pousr]_|github_pat_)/.test(t)) { setMsg("ghMsg", "شكل التوكن مش صح — بيبدأ بـ github_pat_ أو ghp_.", "err"); return; }
+    var c = cfgGet();
+    c.token = t;
+    c.owner = $("ghOwner").value.trim() || GH_DEFAULT.owner;
+    c.store = $("ghStore").value.trim() || GH_DEFAULT.store;
+    c.app = $("ghApp").value.trim() || GH_DEFAULT.app;
+    cfgSet(c);
+    setMsg("ghMsg", "اتحفظ على التليفون. بجرب الاتصال…", "ok");
+    sync.err = ""; paintSync();
+    ghRead(c.app, "licenses.json").then(function (j) {
+      setMsg("ghMsg", j ? "التوكن شغال والاتصال تمام." : "التوكن شغال بس ملف licenses.json مش موجود في ريبو " + c.app + ".", j ? "ok" : "err");
+      paintSync();
+      return pullLicenses(true);
+    }).catch(function (e) {
+      setMsg("ghMsg", ghErrText(e), "err");
+      sync.err = ghErrText(e); paintSync();
+    });
+  });
+
+  $("ghClear").addEventListener("click", function () {
+    if (!confirm("تمسح التوكن من التليفون ده؟")) return;
+    var c = cfgGet(); delete c.token; cfgSet(c);
+    $("ghToken").value = "";
+    sync.err = ""; sync.last = 0; paintSync();
+    setMsg("ghMsg", "اتمسح. الحفظ التلقائي اتقفل.", "ok");
+  });
+
+  $("syncNow").addEventListener("click", function () {
+    if (!hasToken()) { setMsg("syncMsg", "مفيش توكن. الزقه في إعدادات جيت هب الأول.", "err"); return; }
+    pushLicenses().then(function (ok) {
+      if (ok) setMsg("syncMsg", "اتحفظ على جيت هب.", "ok");
+      else setMsg("syncMsg", sync.err, "err");
+    });
+  });
+
+  $("syncPull").addEventListener("click", function () {
+    if (!hasToken()) { setMsg("syncMsg", "مفيش توكن. الزقه في إعدادات جيت هب الأول.", "err"); return; }
+    setMsg("syncMsg", "بنجيب من جيت هب…", "");
+    pullLicenses(false);
+  });
+
   resetGen();
+  loadCodeHash();
 })();
 </script>
 
