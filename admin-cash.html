@@ -187,7 +187,7 @@
 
     <section class="panel">
       <h2>الأكواد</h2>
-      <p class="hint">التجديد بيعمل كود جديد بنفس الرقم التسلسلي — ابعت الجديد للمحل.</p>
+      <p class="hint">التجديد بيمدّد نفس الكود من غير ما يطلع كود جديد. البرنامج بيفتح لوحده أول ما يتصل بالنت (المدة بتتقرأ من licenses.json).</p>
       <div id="list"></div>
     </section>
 
@@ -663,18 +663,15 @@
 
       var bRenew = document.createElement("button");
       bRenew.className = "renew"; bRenew.type = "button"; bRenew.textContent = "تجديد";
-      bRenew.disabled = imported;
+      /* 1.2.96: التجديد بيمدّد نفس الكود — مش بيطلع كود جديد */
       bRenew.addEventListener("click", function () {
         var m = Number(sel.value);
         var base = Math.max(Date.now(), c.expMs || 0);
-        var expDay = dayFromTs(addMonthsUTC(m, base));
-        var newCode = licMake(m, expDay, Number(c.serial), c.name || "");
-        var parsed = licParse(newCode);
-        if (!parsed) { setMsg("exportMsg", "التجديد فشل، جرب تاني.", "err"); return; }
-        c.code = newCode; c.expMs = licExp(parsed.expDay); c.months = parsed.months; c.disabled = false;
-        delete c.hash;
+        var expMs = licExp(dayFromTs(addMonthsUTC(m, base)));
+        if (!(expMs > (c.expMs || 0))) { setMsg("exportMsg", "التجديد فشل، جرب تاني.", "err"); return; }
+        c.expMs = expMs; c.months = m; c.disabled = false;
         save(); paint();
-        setMsg("exportMsg", "اتجدد " + (c.name || "") + " لحد " + dstr(c.expMs) + " — ابعت الكود الجديد للمحل.", "ok");
+        setMsg("exportMsg", "اتجدد «" + (c.name || "الكود") + "» لحد " + dstr(c.expMs) + ". الكود زي ما هو — البرنامج هيفتح لوحده أول ما يتصل بالنت.", "ok");
       });
       acts.appendChild(bRenew);
 
