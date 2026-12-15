@@ -267,8 +267,8 @@
 
   /* ================= عداد التنزيلات ================= */
   var CFG = window.MEMY_COUNTER || {};
-  var TOTALS = null;   /* التنزيلات الحقيقية لكل تطبيق */
-  var BASE = 0;        /* العدد اللي كل تطبيق بيبدأ منه */
+  var TOTALS = null;   /* لكل تطبيق: { start, total } */
+  var DEF_START = 0;   /* بداية أي تطبيق مش مذكور في STARTS */
   var CURRENT = [];    /* آخر قائمة ات رسمت */
   var TODAY = (function () {
     var d = new Date();
@@ -297,7 +297,8 @@
 
   function countFor(name) {
     if (!TOTALS) return null;
-    return BASE + (TOTALS[name] || 0);
+    var item = TOTALS[name];
+    return item ? item.start + item.total : DEF_START;
   }
 
   function loadCounts(done) {
@@ -305,11 +306,14 @@
     if (!base) { done(); return; }
     jsonp(base, function (data) {
       if (data && data.ok && data.apps) {
-        BASE = typeof data.base === "number" ? data.base : 0;
+        DEF_START = typeof data.defaultStart === "number" ? data.defaultStart : 0;
         TOTALS = {};
         Object.keys(data.apps).forEach(function (name) {
           var item = data.apps[name] || {};
-          TOTALS[name] = item.total || 0;
+          TOTALS[name] = {
+            start: typeof item.start === "number" ? item.start : DEF_START,
+            total: item.total || 0
+          };
         });
       }
       done();
@@ -339,7 +343,8 @@
     if (!sent) return;
     try { localStorage.setItem(key, "1"); } catch (e) { }
     if (TOTALS) {
-      TOTALS[name] = (TOTALS[name] || 0) + 1;
+      if (!TOTALS[name]) TOTALS[name] = { start: DEF_START, total: 0 };
+      TOTALS[name].total += 1;
       render(CURRENT);
     }
   }
