@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>أرقام المتجر — Memy Apps</title>
+<meta name="theme-color" content="#0E6B5B">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<style>
+  :root{
+    --teal:#0E6B5B; --teal-light:#12806C; --teal-deep:#0A4F43; --teal-dark:#093F36;
+    --cream:#F7F1E7; --amber:#FFC64F; --amber-light:#FFD672; --amber-deep:#F0A93A;
+    --ink:#0F2A24; --muted:#5C6F69; --card:#FFFFFF; --coral:#E4572E; --coral-deep:#B93A16;
+    --indigo:#2A4CA8; --indigo-deep:#16296B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Cairo','Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--cream);color:var(--ink);direction:rtl;line-height:1.4;min-height:100dvh;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+
+  header{
+    position:relative;overflow:hidden;
+    background:linear-gradient(150deg,var(--teal-light) 0%,var(--teal) 55%,var(--teal-deep) 100%);
+    border-radius:0 0 30px 30px;
+    padding:clamp(18px,5vw,26px) clamp(16px,4.5vw,24px) clamp(22px,6vw,30px);
+    color:#FFF9EE;
+  }
+  header .glow{
+    position:absolute;width:min(70vw,300px);height:min(70vw,300px);border-radius:50%;left:-12%;top:-45%;
+    background:radial-gradient(circle,rgba(255,198,79,.7) 0%,rgba(255,198,79,0) 68%);pointer-events:none;
+  }
+  .hrow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header h1{font-size:clamp(22px,6.4vw,28px);font-weight:900;line-height:1.1}
+  header .sub{margin-top:5px;font-size:clamp(11px,3.1vw,13px);font-weight:700;color:#CDE7DD}
+  .keychip{
+    display:inline-flex;align-items:center;gap:5px;font-size:clamp(10px,2.8vw,11px);font-weight:900;
+    color:var(--teal-deep);background:var(--amber);padding:5px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .keychip svg{width:11px;height:11px}
+
+  main{padding:clamp(14px,4vw,20px) clamp(12px,3.6vw,18px) clamp(24px,6vw,34px)}
+
+  .total{
+    background:linear-gradient(160deg,var(--amber-light),var(--amber) 55%,var(--amber-deep));
+    border-radius:20px;padding:clamp(14px,4vw,18px);
+    box-shadow:0 10px 22px rgba(240,169,58,.42);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .total .t-lbl{font-size:clamp(11px,3.1vw,13px);font-weight:900;color:#6B4A12}
+  .total .t-num{font-size:clamp(32px,10vw,42px);font-weight:900;color:var(--teal-deep);line-height:1;font-variant-numeric:tabular-nums}
+  .total .t-today{
+    font-size:clamp(11px,3.1vw,13px);font-weight:900;color:var(--teal-deep);
+    background:rgba(255,255,255,.55);border-radius:999px;padding:6px 12px;white-space:nowrap;
+  }
+  .total .t-ico{
+    width:clamp(40px,11vw,48px);height:clamp(40px,11vw,48px);border-radius:14px;flex:0 0 auto;
+    background:rgba(10,79,67,.14);display:flex;align-items:center;justify-content:center;
+  }
+  .total .t-ico svg{width:56%;height:56%;stroke:var(--teal-deep);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  h2.sec{font-size:clamp(15px,4.4vw,17px);font-weight:900;color:var(--teal);margin:clamp(16px,4.4vw,20px) 4px 10px}
+
+  .app{
+    background:var(--card);border-radius:18px;padding:clamp(11px,3.2vw,14px);
+    box-shadow:0 8px 18px rgba(14,107,91,.11);
+    display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:center;margin-bottom:10px;
+  }
+  .icon{
+    width:clamp(42px,12vw,48px);height:clamp(42px,12vw,48px);border-radius:14px;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(0,0,0,.13);
+  }
+  .icon svg{width:58%;height:58%}
+  .icon--cash{background:linear-gradient(160deg,var(--teal-light),var(--teal-dark));color:var(--amber)}
+  .icon--bot{background:linear-gradient(160deg,var(--coral),var(--coral-deep));color:#FFF3E6}
+  .icon--lect{background:linear-gradient(160deg,var(--indigo),var(--indigo-deep));color:var(--amber-light)}
+  .icon--letter{background:linear-gradient(160deg,var(--teal-light),var(--teal-dark));color:#FFF9EE;font-size:20px;font-weight:900}
+  .app h3{font-size:clamp(14px,4vw,16px);font-weight:900;line-height:1.2}
+  .app .meta{margin-top:3px;font-size:clamp(10px,2.9vw,11.5px);font-weight:700;color:var(--muted)}
+  .app .meta b{color:var(--teal);font-weight:900}
+  .app .num{text-align:center}
+  .app .num .big{font-size:clamp(22px,6.4vw,26px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+  .app .num .lbl{font-size:10px;font-weight:800;color:var(--muted);margin-top:2px}
+  .app .num .today{margin-top:4px;font-size:10px;font-weight:900;color:var(--teal);background:#EAF4EF;border-radius:999px;padding:2px 7px;white-space:nowrap}
+
+  .chart{background:var(--card);border-radius:18px;padding:14px 14px 10px;box-shadow:0 8px 18px rgba(14,107,91,.11)}
+  .chart .ct{font-size:clamp(11px,3.1vw,12px);font-weight:800;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  .chart .ct b{color:var(--teal)}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:10px}
+  .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
+  .bar .fill{width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--teal-light),var(--teal-deep));min-height:4px}
+  .bar.on .fill{background:linear-gradient(180deg,var(--amber-light),var(--amber-deep))}
+  .bar .v{font-size:10px;font-weight:900;color:var(--teal)}
+  .bar .d{font-size:9.5px;font-weight:700;color:#8B8271}
+
+  .note{margin:14px 4px 0;font-size:clamp(10px,2.9vw,11.5px);font-weight:700;color:#8B8271;line-height:1.7;text-align:center}
+  .note b{color:var(--teal)}
+  .msg{
+    background:#fff;border-radius:18px;padding:22px 18px;text-align:center;
+    box-shadow:0 8px 18px rgba(14,107,91,.11);font-size:14px;font-weight:800;color:var(--muted);line-height:1.8;
+  }
+  .msg b{color:var(--teal-deep)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="glow"></div>
+    <div class="hrow">
+      <div>
+        <h1>أرقام المتجر</h1>
+        <div class="sub" id="updated">بنجيب الأرقام…</div>
+      </div>
+      <span class="keychip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M14 14l2-2"/></svg>
+        بمفتاحك
+      </span>
+    </div>
+  </header>
+
+  <main id="app">
+    <div class="msg">بنجيب الأرقام…</div>
+  </main>
+</div>
+
+<script src="counter-config.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var CFG = window.MEMY_COUNTER || {};
+  var appEl = document.getElementById("app");
+  var updatedEl = document.getElementById("updated");
+  var KEY = "";
+  try { KEY = new URLSearchParams(window.location.search).get("key") || ""; } catch (e) { KEY = ""; }
+
+  var ICONS = {
+    cash: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="18" width="72" height="34" rx="8"/><path d="M22 52v30h56V52"/><path d="M36 34h28"/><circle cx="72" cy="34" r="5" fill="currentColor" stroke="none"/><path d="M34 66h32"/></svg>',
+    bot: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 26h64a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H48L28 88V72H18a10 10 0 0 1-10-10V36a10 10 0 0 1 10-10z"/><path d="M36 48h28"/><path d="M36 60h18"/></svg>',
+    lect: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 88s28-24 28-46a28 28 0 1 0-56 0c0 22 28 46 28 46z"/><circle cx="50" cy="40" r="12"/></svg>'
+  };
+
+  function endpoint() {
+    var u = (CFG.endpoint || "").replace(/\s+/g, "");
+    return /^https?:\/\/[^\s"'<>]+$/.test(u) ? u : "";
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function iconKind(name) {
+    var n = String(name || "");
+    if (/cash|كاش/i.test(n)) return "cash";
+    if (/بوت|مذاكرة|study/i.test(n)) return "bot";
+    if (/محاضرتي|lecture/i.test(n)) return "lect";
+    return "";
+  }
+
+  function iconNode(name) {
+    var kind = iconKind(name);
+    if (kind) {
+      var box = el("div", "icon icon--" + kind);
+      box.innerHTML = ICONS[kind];
+      box.setAttribute("aria-hidden", "true");
+      return box;
+    }
+    var letter = el("div", "icon icon--letter", String(name || "?").trim().charAt(0) || "?");
+    letter.setAttribute("aria-hidden", "true");
+    return letter;
+  }
+
+  function jsonp(url, cb) {
+    var name = "memyStats" + Math.floor(Math.random() * 1e9);
+    var s = document.createElement("script");
+    var done = false;
+    function cleanup() {
+      try { delete window[name]; } catch (e) { window[name] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
+    window[name] = function (data) { if (done) return; done = true; cleanup(); cb(data); };
+    s.onerror = function () { if (done) return; done = true; cleanup(); cb(null); };
+    s.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + name + "&t=" + Date.now();
+    document.head.appendChild(s);
+    setTimeout(function () { if (!done) { done = true; cleanup(); cb(null); } }, 12000);
+  }
+
+  function message(html) {
+    appEl.textContent = "";
+    var box = el("div", "msg");
+    box.innerHTML = html;
+    appEl.appendChild(box);
+  }
+
+  function dayKey(d) {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+    } catch (e) {
+      return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    }
+  }
+
+  function timeText(iso) {
+    if (!iso) return "لسه محصلش";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "لسه محصلش";
+    var today = dayKey(new Date());
+    var that = dayKey(d);
+    var yesterday = dayKey(new Date(Date.now() - 86400000));
+    var time;
+    try {
+      time = new Intl.DateTimeFormat("ar-EG-u-nu-latn", { timeZone: "Africa/Cairo", hour: "numeric", minute: "2-digit", hour12: true }).format(d);
+    } catch (e) { time = d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
+    if (that === today) return "النهارده " + time;
+    if (that === yesterday) return "امبارح " + time;
+    var date;
+    try {
+      date = new Intl.DateTimeFormat("ar-EG-u-nu-latn", { timeZone: "Africa/Cairo", day: "numeric", month: "long" }).format(d);
+    } catch (e) { date = that; }
+    return date + " · " + time;
+  }
+
+  function render(data) {
+    appEl.textContent = "";
+
+    var base = typeof data.base === "number" ? data.base : 0;
+    var names = Object.keys(data.apps || {}).sort(function (a, b) {
+      return (data.apps[b].total || 0) - (data.apps[a].total || 0);
+    });
+
+    var grand = 0, todayAll = 0;
+    names.forEach(function (n) {
+      grand += base + (data.apps[n].total || 0);
+      todayAll += data.apps[n].today || 0;
+    });
+
+    var total = el("div", "total");
+    var box = el("div");
+    box.appendChild(el("div", "t-lbl", "إجمالي التنزيلات"));
+    box.appendChild(el("div", "t-num", String(grand)));
+    total.appendChild(box);
+    total.appendChild(el("div", "t-today", "النهارده +" + todayAll));
+    var ico = el("div", "t-ico");
+    ico.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+    total.appendChild(ico);
+    appEl.appendChild(total);
+
+    if (!names.length) {
+      appEl.appendChild(el("h2", "sec", "كل تطبيق لوحده"));
+      appEl.appendChild(el("div", "msg", "لسه مفيش تنزيلات متسجلة. أول ما حد يدوس تحميل هتظهر هنا."));
+    } else {
+      appEl.appendChild(el("h2", "sec", "كل تطبيق لوحده"));
+      names.forEach(function (name) {
+        var a = data.apps[name] || {};
+        var row = el("div", "app");
+        row.appendChild(iconNode(name));
+
+        var mid = el("div");
+        mid.appendChild(el("h3", "", name));
+        var last = el("div", "meta");
+        last.innerHTML = "آخر تنزيل: <b>" + timeText(a.last) + "</b>";
+        mid.appendChild(last);
+        mid.appendChild(el("div", "meta", "منهم " + (a.total || 0) + " حقيقي · البداية " + base));
+        row.appendChild(mid);
+
+        var num = el("div", "num");
+        num.appendChild(el("div", "big", String(base + (a.total || 0))));
+        num.appendChild(el("div", "lbl", "تنزيل"));
+        num.appendChild(el("div", "today", "+" + (a.today || 0) + " النهارده"));
+        row.appendChild(num);
+
+        appEl.appendChild(row);
+      });
+    }
+
+    var days = Array.isArray(data.days) ? data.days : [];
+    if (days.length) {
+      appEl.appendChild(el("h2", "sec", "آخر 7 أيام"));
+      var card = el("div", "chart");
+      var head = el("div", "ct");
+      head.appendChild(el("span", "", "تنزيلات في اليوم"));
+      var sum = days.reduce(function (t, d) { return t + (d.count || 0); }, 0);
+      head.appendChild(el("b", "", "+" + sum + " إجمالي"));
+      card.appendChild(head);
+
+      var max = 1;
+      days.forEach(function (d) { if ((d.count || 0) > max) max = d.count; });
+      var bars = el("div", "bars");
+      days.forEach(function (d, i) {
+        var bar = el("div", "bar" + (i === days.length - 1 ? " on" : ""));
+        bar.appendChild(el("span", "v", String(d.count || 0)));
+        var fill = el("div", "fill");
+        fill.style.height = Math.round(((d.count || 0) / max) * 92) + "px";
+        bar.appendChild(fill);
+        var parts = String(d.day || "").split("-");
+        bar.appendChild(el("span", "d", parts.length === 3 ? String(Number(parts[2])) : ""));
+        bars.appendChild(bar);
+      });
+      card.appendChild(bars);
+      appEl.appendChild(card);
+    }
+
+    var note = el("div", "note");
+    note.innerHTML = "الأرقام دي <b>انت بس</b> اللي بتشوفها.<br>الزوار بيشوفوا العدد الكلي جنب كل تطبيق.";
+    appEl.appendChild(note);
+  }
+
+  function boot() {
+    var base = endpoint();
+    if (!base) {
+      updatedEl.textContent = "العداد مش متوصل";
+      message("العداد لسه مش متوصل.<br>افتح <b>counter-config.js</b> في الريبو وحط رابط السكربت جواه.");
+      return;
+    }
+    if (!KEY) {
+      updatedEl.textContent = "اللينك ناقص المفتاح";
+      message("اللينك ناقص المفتاح.<br>افتح اللينك اللي فيه <b>?key=…</b> بالكامل.");
+      return;
+    }
+    jsonp(base + "?admin=1&key=" + encodeURIComponent(KEY), function (data) {
+      if (!data) {
+        updatedEl.textContent = "مش عارف يوصل";
+        message("مش عارف أوصل للسيرفر.<br>جرب تحدّث الصفحة بعد شوية.");
+        return;
+      }
+      if (!data.ok) {
+        updatedEl.textContent = "المفتاح مش مظبوط";
+        message("المفتاح اللي في اللينك مش صح.<br>افتح اللينك اللي فيه مفتاحك بالكامل.");
+        return;
+      }
+      updatedEl.textContent = "آخر تحديث: " + timeText(new Date().toISOString());
+      render(data);
+    });
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
