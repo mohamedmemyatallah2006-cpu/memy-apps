@@ -139,6 +139,10 @@
     color:var(--teal-deep);box-shadow:0 8px 16px rgba(240,169,58,.4);
   }
   .btn--open{background:#FFFFFF;color:var(--teal);border:2.5px solid var(--teal);padding:9px 12px}
+  /* العدد جوه زر التحميل */
+  .btn--count{gap:6px;padding:10px 11px}
+  .btn--count .sep{width:1.5px;height:1.05em;background:currentColor;opacity:.28;border-radius:2px;flex:0 0 auto}
+  .btn--count .num{font-variant-numeric:tabular-nums;letter-spacing:.2px;font-size:.92em}
 
   /* ---------- أماكن الإعلانات ---------- */
   .ad-slot{width:100%;border-radius:16px;margin-bottom:clamp(12px,3.4vw,16px);overflow:hidden}
@@ -231,6 +235,7 @@
   <div class="foot-name">من محمد ميمي عطالله</div>
 </footer>
 
+<script src="counter-config.js"></script>
 <script>
 (function () {
   "use strict";
@@ -259,6 +264,85 @@
 
   var listEl = document.getElementById("apps");
   var countEl = document.getElementById("count");
+
+  /* ================= عداد التنزيلات ================= */
+  var CFG = window.MEMY_COUNTER || {};
+  var TOTALS = null;   /* التنزيلات الحقيقية لكل تطبيق */
+  var BASE = 0;        /* العدد اللي كل تطبيق بيبدأ منه */
+  var CURRENT = [];    /* آخر قائمة ات رسمت */
+  var TODAY = (function () {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  })();
+
+  function endpoint() {
+    var u = (CFG.endpoint || "").replace(/\s+/g, "");
+    return /^https?:\/\/[^\s"'<>]+$/.test(u) ? u : "";
+  }
+
+  function jsonp(url, cb) {
+    var name = "memyCb" + Math.floor(Math.random() * 1e9);
+    var s = document.createElement("script");
+    var done = false;
+    function cleanup() {
+      try { delete window[name]; } catch (e) { window[name] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
+    window[name] = function (data) { if (done) return; done = true; cleanup(); cb(data); };
+    s.onerror = function () { if (done) return; done = true; cleanup(); cb(null); };
+    s.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + name + "&t=" + Date.now();
+    document.head.appendChild(s);
+    setTimeout(function () { if (!done) { done = true; cleanup(); cb(null); } }, 8000);
+  }
+
+  function countFor(name) {
+    if (!TOTALS) return null;
+    return BASE + (TOTALS[name] || 0);
+  }
+
+  function loadCounts(done) {
+    var base = endpoint();
+    if (!base) { done(); return; }
+    jsonp(base, function (data) {
+      if (data && data.ok && data.apps) {
+        BASE = typeof data.base === "number" ? data.base : 0;
+        TOTALS = {};
+        Object.keys(data.apps).forEach(function (name) {
+          var item = data.apps[name] || {};
+          TOTALS[name] = item.total || 0;
+        });
+      }
+      done();
+    });
+  }
+
+  function countHit(name) {
+    var base = endpoint();
+    if (!base || !name) return;
+    var key = "memy-dl:" + name + ":" + TODAY;
+    try { if (localStorage.getItem(key)) return; } catch (e) { }
+    var body = JSON.stringify({ app: name, day: TODAY });
+    var sent = false;
+    try {
+      if (navigator.sendBeacon) {
+        sent = navigator.sendBeacon(base, new Blob([body], { type: "text/plain;charset=UTF-8" }));
+      }
+      if (!sent && window.fetch) {
+        fetch(base, {
+          method: "POST", mode: "no-cors", keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: body
+        });
+        sent = true;
+      }
+    } catch (e) { sent = false; }
+    if (!sent) return;
+    try { localStorage.setItem(key, "1"); } catch (e) { }
+    if (TOTALS) {
+      TOTALS[name] = (TOTALS[name] || 0) + 1;
+      render(CURRENT);
+    }
+  }
 
   function safeUrl(u) {
     if (typeof u !== "string") return "";
@@ -337,7 +421,21 @@
       if (!isApk) { a.target = "_blank"; }
       a.innerHTML = isApk ? DL_ICON : PLAY_ICON;
       a.appendChild(document.createTextNode(isApk ? "تحميل" : "افتح"));
-      a.setAttribute("aria-label", (isApk ? "تحميل " : "افتح ") + (app.name || ""));
+      var total = countFor(app.name);
+      var label = (isApk ? "تحميل " : "افتح ") + (app.name || "");
+      if (total !== null) {
+        var sep = document.createElement("span");
+        sep.className = "sep";
+        var num = document.createElement("b");
+        num.className = "num";
+        num.textContent = total;
+        a.appendChild(sep);
+        a.appendChild(num);
+        a.className += " btn--count";
+        label += " — " + total + " مرة";
+      }
+      a.setAttribute("aria-label", label);
+      a.addEventListener("click", function () { countHit(app.name); });
       card.appendChild(a);
     }
     return card;
@@ -346,6 +444,7 @@
   function render(apps) {
     listEl.textContent = "";
     var list = Array.isArray(apps) ? apps.filter(function (a) { return a && a.name; }) : [];
+    CURRENT = list;
     countEl.textContent = countLabel(list.length);
     if (!list.length) {
       var note = document.createElement("p");
@@ -358,6 +457,9 @@
   }
 
   render(DEFAULT_APPS);
+
+  /* نجيب أرقام التنزيلات، وبعدها نعيد الرسم بالعدد جوه الزر */
+  loadCounts(function () { render(CURRENT); });
 
   /* نقرأ apps.json لو موجود، ونستخدمه بدل القائمة الافتراضية */
   if (window.fetch) {
