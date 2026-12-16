@@ -1,6 +1,7 @@
 {
   "apps": [
     { "name": "Memy Cash", "desc": "كاشير للمحلات: بيع ومخزون وحسابات", "tag": "أندرويد · APK", "type": "apk", "url": "https://mohamedmemyatallah2006-cpu.github.io/memy-cash/MemyCash-latest.apk", "icon": "svg:cash" },
-    { "name": "بوت المذاكرة", "desc": "مساعد مذاكرة بالعربي على مقرراتك", "tag": "من المتصفح", "type": "web", "url": "https://mohamedmemyatallah2006-cpu.github.io/study-bot/", "icon": "svg:bot" }
+    { "name": "بوت المذاكرة", "desc": "مساعد مذاكرة بالعربي على مقرراتك", "tag": "من المتصفح", "type": "web", "url": "https://mohamedmemyatallah2006-cpu.github.io/study-bot/", "icon": "svg:bot" },
+    { "name": "رفقة الجنة", "desc": "قرآن وأذكار وأحاديث وتسبيح وحلقة", "tag": "أندرويد · APK", "type": "apk", "url": "https://github.com/mohamedmemyatallah2006-cpu/rafqa-app/releases/latest/download/RafqatAlJannah.apk", "icon": "svg:rafqa", "version": "1.3.4", "repo": "mohamedmemyatallah2006-cpu/rafqa-app", "counter": "github" }
   ]
 }
