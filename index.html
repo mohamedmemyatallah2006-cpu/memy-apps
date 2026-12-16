@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Memy Apps — كل تطبيقاتي في مكان واحد</title>
-<meta name="description" content="صفحة تحميل تطبيقات Memy Apps: Memy Cash كاشير للمحلات، بوت المذاكرة، ومحاضرتي فين؟">
+<meta name="description" content="صفحة تحميل تطبيقات Memy Apps: Memy Cash كاشير للمحلات، بوت المذاكرة، ورفقة الجنة.">
 <meta name="theme-color" content="#0E6B5B">
 <meta property="og:title" content="Memy Apps — كل تطبيقاتي في مكان واحد">
 <meta property="og:description" content="حمّل تطبيقاتي على طول، من غير متجر.">
@@ -222,7 +222,7 @@
     <p class="empty-note">
       <a href="apps/MemyCash-latest.apk">Memy Cash</a> ·
       <a href="https://mohamedmemyatallah2006-cpu.github.io/study-bot/">بوت المذاكرة</a> ·
-      <a href="https://mohamedmemyatallah2006-cpu.github.io/lecture-finder/">محاضرتي فين؟</a>
+      <a href="https://mohamedmemyatallah2006-cpu.github.io/rafqa-app/RafqatAlJannah.apk" download="RafqatAlJannah.apk">رفقة الجنة</a>
     </p>
   </noscript>
 
@@ -258,20 +258,9 @@
     "svg:rafqa": "icon--mosque"
   };
 
-  /* القائمة الافتراضية: بتظهر لو apps.json لسه مش موجود */
-  var DEFAULT_APPS = [
-    { name: "Memy Cash", desc: "كاشير للمحلات: بيع ومخزون وحسابات", tag: "أندرويد · APK",
-      type: "apk", url: "apps/MemyCash-latest.apk",
-      icon: "svg:cash" },
-    { name: "بوت المذاكرة", desc: "مساعد مذاكرة بالعربي على مقرراتك", tag: "من المتصفح",
-      type: "web", url: "https://mohamedmemyatallah2006-cpu.github.io/study-bot/", icon: "svg:bot" },
-    { name: "محاضرتي فين؟", desc: "جدول محاضراتك والسكاشن الجاية", tag: "من المتصفح",
-      type: "web", url: "https://mohamedmemyatallah2006-cpu.github.io/lecture-finder/", icon: "svg:lect" },
-    { name: "رفقة الجنة", desc: "قرآن وأذكار وأحاديث وتسبيح وحلقة", tag: "أندرويد · APK",
-      type: "apk", url: "https://mohamedmemyatallah2006-cpu.github.io/rafqa-app/RafqatAlJannah.apk",
-      file: "RafqatAlJannah.apk",
-      icon: "svg:rafqa", version: "1.3.4", repo: "mohamedmemyatallah2006-cpu/rafqa-app" }
-  ];
+  /* مفيش قايمة احتياطية: الكروت بتيجي من apps.json بس.
+     مفيش كارت بيتعرض قبل ما apps.json يوصل، حتى للحظة. */
+  var DEFAULT_APPS = [];
 
   var DL_ICON = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 16v44"/><path d="M30 42l20 20 20-20"/><path d="M18 80h64"/></svg>';
   var PLAY_ICON = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 18l38 32-38 32z"/></svg>';
@@ -306,7 +295,7 @@
     s.onerror = function () { if (done) return; done = true; cleanup(); cb(null); };
     s.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + name + "&t=" + Date.now();
     document.head.appendChild(s);
-    setTimeout(function () { if (!done) { done = true; cleanup(); cb(null); } }, 8000);
+    setTimeout(function () { if (!done) { done = true; cleanup(); cb(null); } }, 12000);
   }
 
   function countFor(name) {
@@ -318,20 +307,29 @@
   function loadCounts(done) {
     var base = endpoint();
     if (!base) { done(); return; }
-    jsonp(base, function (data) {
-      if (data && data.ok && data.apps) {
-        DEF_START = typeof data.defaultStart === "number" ? data.defaultStart : 0;
-        TOTALS = {};
-        Object.keys(data.apps).forEach(function (name) {
-          var item = data.apps[name] || {};
-          TOTALS[name] = {
-            start: typeof item.start === "number" ? item.start : DEF_START,
-            total: item.total || 0
-          };
-        });
-      }
-      done();
-    });
+    var tries = 0;
+    function attempt() {
+      tries++;
+      jsonp(base, function (data) {
+        if (data && data.ok && data.apps) {
+          DEF_START = typeof data.defaultStart === "number" ? data.defaultStart : 0;
+          TOTALS = {};
+          Object.keys(data.apps).forEach(function (name) {
+            var item = data.apps[name] || {};
+            TOTALS[name] = {
+              start: typeof item.start === "number" ? item.start : DEF_START,
+              total: item.total || 0
+            };
+          });
+          done();
+          return;
+        }
+        /* أول زيارة بعد سكون: سكربت جوجل بياخد وقت أطول، فبنحاول تاني قبل ما نستسلم */
+        if (tries < 2) { setTimeout(attempt, 1500); return; }
+        done();
+      });
+    }
+    attempt();
   }
 
   function countHit(name) {
@@ -534,10 +532,8 @@
     list.forEach(function (app, i) { listEl.appendChild(cardNode(app, i)); });
   }
 
-  render(DEFAULT_APPS);
-
-  /* نجيب أرقام التنزيلات، وبعدها نعيد الرسم بالعدد جوه الزر */
-  loadCounts(function () { render(CURRENT); });
+  /* بنستنى apps.json قبل أي رسم */
+  loadCounts(function () { if (CURRENT.length) render(CURRENT); });
 
   /* نقرأ apps.json لو موجود، ونستخدمه بدل القائمة الافتراضية */
   if (window.fetch) {
