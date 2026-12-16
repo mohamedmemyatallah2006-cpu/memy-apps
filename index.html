@@ -268,8 +268,9 @@
     { name: "محاضرتي فين؟", desc: "جدول محاضراتك والسكاشن الجاية", tag: "من المتصفح",
       type: "web", url: "https://mohamedmemyatallah2006-cpu.github.io/lecture-finder/", icon: "svg:lect" },
     { name: "رفقة الجنة", desc: "قرآن وأذكار وأحاديث وتسبيح وحلقة", tag: "أندرويد · APK",
-      type: "apk", url: "https://github.com/mohamedmemyatallah2006-cpu/rafqa-app/releases/latest/download/RafqatAlJannah.apk",
-      icon: "svg:rafqa", version: "1.3.4", repo: "mohamedmemyatallah2006-cpu/rafqa-app", counter: "github" }
+      type: "apk", url: "https://mohamedmemyatallah2006-cpu.github.io/rafqa-app/RafqatAlJannah.apk",
+      file: "RafqatAlJannah.apk",
+      icon: "svg:rafqa", version: "1.3.4", repo: "mohamedmemyatallah2006-cpu/rafqa-app" }
   ];
 
   var DL_ICON = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 16v44"/><path d="M30 42l20 20 20-20"/><path d="M18 80h64"/></svg>';
@@ -477,7 +478,7 @@
       body.appendChild(tag);
     }
     var verEl = null;
-    if (app.version || (app.repo && app.counter === "github")) {
+    if (app.version || app.repo) {
       verEl = document.createElement("span");
       verEl.className = "version";
       if (app.version) verEl.textContent = "الإصدار " + cleanTag(app.version);
@@ -494,26 +495,25 @@
       if (!isApk) { a.target = "_blank"; }
       a.innerHTML = isApk ? DL_ICON : PLAY_ICON;
       a.appendChild(document.createTextNode(isApk ? "تحميل" : "افتح"));
+      /* اسم الملف اللي المتصفح ينزّله بيه على طول، من غير ما يفتح صفحة تانية */
+      if (isApk && app.file) a.setAttribute("download", String(app.file).trim());
       var label = (isApk ? "تحميل " : "افتح ") + (app.name || "");
-      var fromGithub = (app.counter === "github" && app.repo);
 
-      if (fromGithub) {
+      /* رقم الإصدار من آخر Release على جيت هب (كاش ٥ دقايق) — العدّاد بقى من شيت جوجل */
+      if (app.repo) {
         githubMeta(app.repo, function (v) {
           if (v.version && verEl) verEl.textContent = "الإصدار " + v.version;
-          setCount(a, v.downloads);
         });
-      } else {
-        var total = countFor(app.name);
-        if (total !== null && total > 0) {
-          setCount(a, total);
-          label += " — " + total + " مرة";
-        }
+      }
+
+      var total = countFor(app.name);
+      if (total !== null) {
+        setCount(a, total);
+        label += " — " + total + " مرة";
       }
 
       a.setAttribute("aria-label", label);
-      if (!fromGithub) {
-        a.addEventListener("click", function () { countHit(app.name); });
-      }
+      a.addEventListener("click", function () { countHit(app.name); });
       card.appendChild(a);
     }
     return card;
