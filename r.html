@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E6B5B">
+<title>تفاصيل الفاتورة — ميمي كاش</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+  :root{--teal:#0E6B5B;--teal2:#17A187;--cream:#F7F1E7;--ink:#14201E;--mut:#8A8577;--line:#F0E7D8}
+  html,body{min-height:100%}
+  body{background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+       font-variant-numeric:tabular-nums;display:flex;flex-direction:column;min-height:100vh}
+  .hero{background:linear-gradient(160deg,#0E6B5B 0%,#12806C 55%,#17A187 100%);color:#fff;padding:22px 18px 46px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;inset:auto -40px -70px auto;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .brand{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .logo{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none}
+  .appname{font-size:12.5px;font-weight:700;line-height:1.25;opacity:.95}
+  .appname small{display:block;font-size:9.5px;font-weight:600;opacity:.7;letter-spacing:.4px}
+  .shop{font-size:24px;font-weight:800;line-height:1.25;word-break:break-word}
+  .meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700}
+  .wrap{padding:0 14px;margin-top:-34px}
+  .card{background:#fff;border-radius:20px;box-shadow:0 10px 28px rgba(14,107,91,.13);padding:40px 16px 0}
+  .head{display:flex;align-items:center;gap:8px;padding:14px 0 12px;border-bottom:1px dashed #E7DCC9}
+  .head b{font-size:13.5px;font-weight:800}
+  .head em{font-style:normal;font-size:11px;color:var(--mut);margin-inline-start:auto;font-weight:600}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:10.5px;color:#9A9384;font-weight:700;text-align:right;padding:10px 0 6px}
+  th.n,td.n{text-align:left;direction:ltr}
+  td{padding:10px 0;font-size:13px;font-weight:600;border-bottom:1px solid #F4EDE1;vertical-align:top}
+  td .q{display:block;font-size:10.5px;color:#A39C8C;font-weight:600;margin-top:1px}
+  td.n{font-weight:700;white-space:nowrap}
+  td.p{width:66px}
+  .srow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;font-size:12.5px;font-weight:700;color:#4C5A55;border-top:1px solid #F4EDE1}
+  .srow b{font-weight:800;color:#14201E;unicode-bidi:isolate}
+  .srow b.neg{color:#B0451B}
+  .tot{margin-top:0;padding:14px 0 16px;border-top:2px solid var(--ink);display:flex;align-items:baseline;gap:8px}
+  .tot span{font-size:13px;font-weight:800}
+  .tot b{margin-inline-start:auto;font-size:26px;font-weight:900}
+  .tot b i{font-style:normal;font-size:12px;font-weight:700;margin-inline-start:4px;color:#5C6B66}
+  .foot{padding:14px 16px 22px;text-align:center;margin-top:4px}
+  .btn{display:block;width:100%;background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px;font-family:inherit;font-size:14px;font-weight:800;margin-bottom:10px}
+  .note{font-size:10.5px;line-height:1.7;color:var(--mut);font-weight:600}
+  .note b{color:var(--teal)}
+  .alert{margin:12px 0;padding:11px 12px;border-radius:12px;background:#FFF4E0;color:#8A5A00;font-size:12px;font-weight:700;line-height:1.7}
+  .err{background:#fff;border-radius:18px;padding:26px 18px;text-align:center;margin-top:20px}
+  .err h2{font-size:16px;margin-bottom:8px}
+  .err p{font-size:12.5px;color:var(--mut);line-height:1.8}
+  @media print{
+    body{background:#fff}
+    .hero{background:#fff;color:#000;padding:0 0 8px}
+    .hero:after{display:none}
+    .logo{display:none}
+    .pill{background:#eee;border-color:#ddd;color:#000}
+    .wrap{margin-top:8px;padding:0}
+    .card{box-shadow:none;padding:0}
+    .foot{display:none}
+    .btn{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="brand">
+    <div class="logo">M</div>
+    <div class="appname">فاتورة من ميمي كاش<small>MEMY CASH</small></div>
+  </div>
+  <div class="shop" id="shop">&#8203;</div>
+  <div class="meta">
+    <div class="pill" id="no">فاتورة رقم —</div>
+    <div class="pill" id="date">—</div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="card" id="card">
+    <div class="head"><b>تفاصيل الفاتورة</b><em id="cnt">—</em></div>
+    <div id="body"></div>
+  </div>
+</div>
+<div class="foot">
+  <button class="btn" id="saveBtn" type="button">حفظ الفاتورة على التليفون</button>
+  <div class="note">الصفحة دي بتتفتح من الكود اللي على الفاتورة — <b>مفيش أي بيانات متخزنة على سيرفر</b>، ومفيش اسم أو رقم تليفون العميل.</div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  function money(n) {
+    var v = Number(n) || 0;
+    return v.toFixed(2);
+  }
+  function when(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(String(s || ''));
+    if (!m) return String(s || '');
+    var h = Number(m[4]), ap = h < 12 ? 'ص' : 'م', h12 = h % 12; if (h12 === 0) h12 = 12;
+    return Number(m[3]) + ' ' + MONTHS[Number(m[2]) - 1] + ' ' + m[1] + ' — ' + h12 + ':' + m[5] + ' ' + ap;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fail(msg) {
+    $('card').innerHTML = '<div class="err"><h2>الكود مش مقروء</h2><p>' + esc(msg) + '</p></div>';
+    $('no').textContent = 'فاتورة';
+    $('date').style.display = 'none';
+    $('saveBtn').style.display = 'none';
+  }
+  function b64ToBytes(s) {
+    s = String(s).replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s), out = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function inflate(bytes) {
+    if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('متصفح قديم'));
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(stream).text();
+  }
+  function render(data) {
+    var shop = data[0] || '', date = data[1] || '', no = data[2] || 0,
+        items = data[3] || [], total = data[4] || 0, cur = data[5] || 'ج.م',
+        big = data[6], sub = Number(data[7]) || 0, disc = Number(data[8]) || 0, pay = data[9] || '',
+        tax = Number(data[10]) || 0;
+    if (shop) $('shop').textContent = shop;
+    $('no').innerHTML = 'فاتورة رقم <b>' + esc(no) + '</b>';
+    $('date').textContent = when(date);
+    document.title = 'فاتورة ' + no + (shop ? ' — ' + shop : '') + ' | ميمي كاش';
+
+    var h = '', i, it, line;
+    if (big) {
+      $('cnt').textContent = 'ملخص';
+      h += '<div class="alert"><b>ده ملخص الفاتورة.</b> الأصناف كاملة مطبوعة على الفاتورة الورقية، ' +
+           'والإجمالي اللي تحت هو المبلغ المدفوع.</div>';
+    } else if (items.length) {
+      $('cnt').textContent = items.length + ' أصناف';
+      h += '<table><thead><tr><th>الصنف</th><th class="n">الكمية</th><th class="n">الإجمالي</th></tr></thead><tbody>';
+      for (i = 0; i < items.length; i++) {
+        it = items[i] || [];
+        line = (Number(it[1]) || 0) * (Number(it[2]) || 0);
+        h += '<tr><td>' + esc(it[0]) + '<span class="q">' + money(it[2]) + ' ' + esc(cur) + '</span></td>' +
+             '<td class="n">' + (Number(it[1]) || 0) + '</td><td class="n p">' + money(line) + '</td></tr>';
+      }
+      h += '</tbody></table>';
+    } else {
+      $('cnt').textContent = '—';
+    }
+
+    var sums = '';
+    if (disc > 0 || tax > 0) {
+      var base = sub || (Number(total) + disc - tax);
+      var lbl = disc > 0 && tax > 0 ? 'الإجمالي قبل الخصم والضريبة' : (tax > 0 ? 'الإجمالي قبل الضريبة' : 'الإجمالي قبل الخصم');
+      sums += '<div class="srow"><span>' + lbl + '</span><b>' + money(base) + '</b></div>';
+      if (disc > 0) sums += '<div class="srow"><span>الخصم</span><b dir="ltr" class="neg">-' + money(disc) + '</b></div>';
+    }
+    if (tax > 0) sums += '<div class="srow"><span>الضريبة</span><b>' + money(tax) + '</b></div>';
+    if (pay) sums += '<div class="srow"><span>طريقة الدفع</span><b>' + esc(payLabel(pay)) + '</b></div>';
+    h += sums;
+    h += '<div class="tot"><span>الإجمالي المدفوع</span><b>' + money(total) + '<i>' + esc(cur) + '</i></b></div>';
+    $('body').innerHTML = h;
+  }
+  function payLabel(v) {
+    var m = { cash: 'نقدي', card: 'كارت', wallet: 'محفظة', credit: 'آجل', split: 'مقسّم', mixed: 'مقسّم', cash_wallet: 'مقسّم' };
+    return m[String(v).toLowerCase()] || String(v);
+  }
+  function boot() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw) { fail('مفيش بيانات في اللينك. امسح الكود اللي على الفاتورة تاني.'); return; }
+    var bytes;
+    try { bytes = b64ToBytes(raw); } catch (e) { fail('اللينك ناقص أو متغيّر. امسح الكود تاني.'); return; }
+    inflate(bytes).catch(function () {
+      // احتياطي: لو البيانات مش مضغوطة (نسخة أقدم أو ضغط فشل) نجرّب نقراها زي ما هي
+      try { return new TextDecoder().decode(bytes); } catch (e) { throw e; }
+    }).then(function (txt) {
+      var data;
+      try { data = JSON.parse(txt); } catch (e) { data = null; }
+      if (!data || !data.length) { fail('اللينك ناقص أو متغيّر. امسح الكود تاني.'); return; }
+      render(data);
+    }).catch(function (e) {
+      fail(e && /متصفح/.test(e.message) ? 'المتصفح قديم شوية. افتح اللينك من متصفح أحدث.' : 'اللينك ناقص أو متغيّر. امسح الكود تاني.');
+    });
+  }
+  $('saveBtn').addEventListener('click', function () { window.print(); });
+  boot();
+})();
+</script>
+</body>
+</html>
